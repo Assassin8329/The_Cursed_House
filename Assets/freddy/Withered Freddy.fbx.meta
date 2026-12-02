@@ -1,0 +1,1304 @@
+fileFormatVersion: 2
+guid: 029fd708530f2184c95f48a87c39196b
+ModelImporter:
+  serializedVersion: 24300
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Withered Freddy V2
+    second: {fileID: 2800000, guid: e1ba7832fc8d03541be402fe85a82c96, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Withered Freddy1 V2
+    second: {fileID: 2800000, guid: a23d5a6b38ef9b54294968bc810f6cc6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: blue eye fnaf 2
+    second: {fileID: 2800000, guid: 0602e96b77d220f468e5961ae8a81f33, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: Bone
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.003
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.015
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.013
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.016
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.014
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.017
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.002
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.004
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.006
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.019
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.021
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.020
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.030
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.040
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.039
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.026
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.031
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.044
+      humanName: LeftEye
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.047
+      humanName: RightEye
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Bone.041
+      humanName: Jaw
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Withered Freddy(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: 2.000
+      parentName: Withered Freddy(Clone)
+      position: {x: 66.230484, y: 202.1249, z: 76.41151}
+      rotation: {x: 0.7990628, y: 0.2262037, z: -0.5391547, w: -0.14015305}
+      scale: {x: 569.8848, y: 569.88513, z: 569.8848}
+    - name: 2.001
+      parentName: Withered Freddy(Clone)
+      position: {x: 20.642277, y: 258.02963, z: -17.95853}
+      rotation: {x: 0.20922735, y: -0.4245875, z: 0.5496662, w: 0.6883433}
+      scale: {x: 569.8848, y: 569.8848, z: 569.8851}
+    - name: 2.002
+      parentName: Withered Freddy(Clone)
+      position: {x: 18.580387, y: 154.83473, z: 87.20595}
+      rotation: {x: 0.89896953, y: 0.28184578, z: -0.20305966, w: -0.26680258}
+      scale: {x: 569.8848, y: 569.88513, z: 569.8849}
+    - name: 3.002
+      parentName: Withered Freddy(Clone)
+      position: {x: -47.053875, y: 224.27162, z: 99.46974}
+      rotation: {x: 0.36772013, y: 0.88763833, z: -0.14590922, w: 0.23577672}
+      scale: {x: 569.8851, y: 569.885, z: 569.88513}
+    - name: 4.003
+      parentName: Withered Freddy(Clone)
+      position: {x: -81.22332, y: 233.35353, z: 19.90614}
+      rotation: {x: -0.40434095, y: 0.42151752, z: -0.67870003, w: 0.4451941}
+      scale: {x: 569.88513, y: 569.8851, z: 569.88495}
+    - name: Armature
+      parentName: Withered Freddy(Clone)
+      position: {x: 0.0010547861, y: 121.02952, z: -6.8303146}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Bone
+      parentName: Armature
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.7071068, y: -0.00000008429368, z: -0.00000008429884, w: 0.7071067}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.002
+      parentName: Bone
+      position: {x: -0, y: 0.06860984, z: 0}
+      rotation: {x: -0.0036189856, y: 0.00000012418101, z: 0.000000005403961, w: 0.99999344}
+      scale: {x: 1, y: 1.0000001, z: 1.0000002}
+    - name: Bone.004
+      parentName: Bone.002
+      position: {x: -0.0000000010387318, y: 0.3969378, z: -0.003498723}
+      rotation: {x: 0.0000000033094052, y: 0.9996605, z: 0.026056036, w: 0.00000007547227}
+      scale: {x: 1, y: 0.9999998, z: 0.99999994}
+    - name: Bone.006
+      parentName: Bone.004
+      position: {x: -0.000000006074226, y: 0.34469303, z: -0.033192012}
+      rotation: {x: -0.000000008540532, y: -0.99936837, z: -0.035538066, w: -0.00000019458423}
+      scale: {x: 0.99999976, y: 0.99999964, z: 0.9999997}
+    - name: Bone.008
+      parentName: Bone.006
+      position: {x: -0.00000007870181, y: -0.11692732, z: -0.12211191}
+      rotation: {x: -0.00000029485096, y: 0.6334018, z: 0.7738231, w: -0.0000005763722}
+      scale: {x: 1.0000002, y: 0.99999976, z: 1.0000001}
+    - name: Bone.008_end
+      parentName: Bone.008
+      position: {x: -0, y: 0.41609976, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.002
+      parentName: Bone.008
+      position: {x: 0.000012909936, y: 0.4684609, z: -1.8451775}
+      rotation: {x: -0.0000006367166, y: -0.08624347, z: 0.9962741, w: -0.00000013089827}
+      scale: {x: 1.0159855, y: 1.0000002, z: 1.0000005}
+    - name: RIG_WitheredFreddy.mo.015
+      parentName: Bone.008
+      position: {x: -0.0011333647, y: 0.46895495, z: -1.84801}
+      rotation: {x: -0.0000006367166, y: -0.08624347, z: 0.9962741, w: -0.00000013089827}
+      scale: {x: 1, y: 1.0000002, z: 1.0000005}
+    - name: Bone.009
+      parentName: Bone.006
+      position: {x: -0.000000008526671, y: -0.1039187, z: -0.016078783}
+      rotation: {x: 0.00000007356266, y: 0.6493553, z: 0.76048523, w: -0.00000028125243}
+      scale: {x: 1.0000005, y: 1.0000004, z: 1.0000004}
+    - name: Bone.009_end
+      parentName: Bone.009
+      position: {x: -0, y: 0.2256329, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: NurbsPath.003
+      parentName: Bone.009
+      position: {x: -0.0022569532, y: 0.022583237, z: -0.122525096}
+      rotation: {x: -0.00000016292466, y: -0.06550906, z: 0.997852, w: -0.000000086356444}
+      scale: {x: 20.254295, y: 20.254295, z: 20.254303}
+    - name: NurbsPath.004
+      parentName: Bone.009
+      position: {x: -0.0022569532, y: 0.022583237, z: -0.122525096}
+      rotation: {x: -0.00000016292466, y: -0.06550906, z: 0.997852, w: -0.000000086356444}
+      scale: {x: 20.254295, y: 20.254295, z: 20.254303}
+    - name: NurbsPath.005
+      parentName: Bone.009
+      position: {x: -0.0022569532, y: 0.022583237, z: -0.122525096}
+      rotation: {x: -0.00000016292466, y: -0.06550906, z: 0.997852, w: -0.000000086356444}
+      scale: {x: 20.254295, y: 20.254295, z: 20.254303}
+    - name: NurbsPath.006
+      parentName: Bone.009
+      position: {x: -0.0022569532, y: 0.022583237, z: -0.122525096}
+      rotation: {x: -0.00000016292466, y: -0.06550906, z: 0.997852, w: -0.000000086356444}
+      scale: {x: 20.254295, y: 20.254295, z: 20.254303}
+    - name: TEMP_WitheredFoxy.mo.023
+      parentName: Bone.009
+      position: {x: -0.000041986932, y: 0.016201781, z: 0.10889239}
+      rotation: {x: -0.00000015905842, y: -0.10838021, z: 0.9941095, w: -0.00000009328619}
+      scale: {x: 0.41106498, y: 0.411065, z: 0.41106534}
+    - name: Bone.010
+      parentName: Bone.006
+      position: {x: -0.026220366, y: 0.34910992, z: -0.025674125}
+      rotation: {x: -0.033854865, y: 0.7054917, z: 0.02749834, w: 0.7073749}
+      scale: {x: 1.0000002, y: 1, z: 1.0000002}
+    - name: Bone.010_end
+      parentName: Bone.010
+      position: {x: -0, y: 0.18435411, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.040
+      parentName: Bone.010
+      position: {x: 0.023910176, y: -2.3719566, z: -0.011438197}
+      rotation: {x: -0.4938491, y: -0.50397027, z: -0.4879323, w: 0.5138572}
+      scale: {x: 1.0000004, y: 0.99999964, z: 1.0000004}
+    - name: Bone.011
+      parentName: Bone.006
+      position: {x: -0.16051659, y: 0.22603263, z: -0.0025834541}
+      rotation: {x: -0.29129577, y: 0.63646317, z: 0.30808213, w: 0.6443189}
+      scale: {x: 1, y: 0.9999997, z: 1.0000002}
+    - name: Bone.011_end
+      parentName: Bone.011
+      position: {x: -0, y: 0.2320518, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.031
+      parentName: Bone.011
+      position: {x: -0.03396731, y: -1.5682702, z: -1.6179318}
+      rotation: {x: -0.24093395, y: -0.24093327, z: -0.6647941, w: 0.66479385}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1.0000007}
+    - name: RIG_WitheredFreddy.mo.037
+      parentName: Bone.011
+      position: {x: -0.03396731, y: -1.5682702, z: -1.6179318}
+      rotation: {x: -0.24093395, y: -0.24093327, z: -0.6647941, w: 0.66479385}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1.0000007}
+    - name: Bone.012
+      parentName: Bone.006
+      position: {x: 0.15840623, y: 0.22673938, z: -0.0025405555}
+      rotation: {x: -0.296919, y: -0.6337446, z: -0.3136358, w: 0.6417473}
+      scale: {x: 1.0000001, y: 0.9999998, z: 1.0000002}
+    - name: Bone.012_end
+      parentName: Bone.012
+      position: {x: -0, y: 0.23329349, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.003
+      parentName: Bone.012
+      position: {x: 0.03396578, y: -1.5397521, z: -1.6450971}
+      rotation: {x: -0.23511097, y: 0.23511112, z: 0.6668755, w: 0.66687536}
+      scale: {x: 1.0000001, y: 1, z: 1.0000008}
+    - name: RIG_WitheredFreddy.mo.016
+      parentName: Bone.012
+      position: {x: 0.03396578, y: -1.5397521, z: -1.6450971}
+      rotation: {x: -0.23511097, y: 0.23511112, z: 0.6668755, w: 0.66687536}
+      scale: {x: 1.0000001, y: 1, z: 1.0000008}
+    - name: Bone.041
+      parentName: Bone.006
+      position: {x: -0.09281681, y: 0.21146934, z: 0.15803711}
+      rotation: {x: 0.0000002025245, y: 0.6977793, z: 0.7163128, w: -0.00000013586265}
+      scale: {x: 1.000001, y: 1.0000007, z: 1.0000007}
+    - name: Bone.041_end
+      parentName: Bone.041
+      position: {x: -0, y: 0.01998165, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.033
+      parentName: Bone.041
+      position: {x: -0.092806526, y: -0.12703826, z: -2.2338574}
+      rotation: {x: 0.0000016221964, y: -0.0000002452549, z: 1, w: 0.0000000754983}
+      scale: {x: 0.9999995, y: 1, z: 1.0000005}
+    - name: Bone.043
+      parentName: Bone.006
+      position: {x: 0.09729915, y: 0.21085456, z: 0.15802084}
+      rotation: {x: 0.00000020252429, y: 0.6977793, z: 0.7163128, w: -0.00000013586262}
+      scale: {x: 1.000001, y: 1.0000007, z: 1.0000007}
+    - name: Bone.043_end
+      parentName: Bone.043
+      position: {x: -0, y: 0.01998165, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.009
+      parentName: Bone.043
+      position: {x: 0.0973094, y: -0.1270383, z: -2.2332418}
+      rotation: {x: 0.0000003745551, y: -0.0000014941859, z: 1, w: 0.00000007549846}
+      scale: {x: 1, y: 1.0000001, z: 1}
+    - name: Bone.044
+      parentName: Bone.006
+      position: {x: -0.08693479, y: 0.1065868, z: 0.068322755}
+      rotation: {x: 0.00000014796323, y: 0.6977792, z: 0.71631294, w: -0.00000021904437}
+      scale: {x: 1.0000005, y: 1.0000004, z: 1.0000005}
+    - name: Bone.044_end
+      parentName: Bone.044
+      position: {x: -0, y: 0.054987963, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Cylinder.002
+      parentName: Bone.044
+      position: {x: 0.0035093213, y: 0.04805373, z: 0.00046679858}
+      rotation: {x: -0.0000005363111, y: 0.7071075, z: 0.70710605, w: 0.00000058198333}
+      scale: {x: 1.1179605, y: 1.1179602, z: 1.1179601}
+    - name: Icosphere.002
+      parentName: Bone.044
+      position: {x: -0.088418856, y: 0.00076739787, z: 0.000013285325}
+      rotation: {x: -0.000000023583642, y: 1, z: -0.0000009574604, w: 0.00000079075363}
+      scale: {x: -0.9699769, y: -0.9699766, z: -0.9699767}
+    - name: Bone.045
+      parentName: Bone.006
+      position: {x: -0.08693479, y: 0.1065868, z: 0.068322755}
+      rotation: {x: 0.00000013194334, y: 0.87795496, z: 0.4787433, w: -0.00000006628378}
+      scale: {x: 1.0000007, y: 0.9999998, z: 1.0000008}
+    - name: Bone.045_end
+      parentName: Bone.045
+      position: {x: -0, y: 0.064623795, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.018
+      parentName: Bone.045
+      position: {x: -0.08841941, y: -1.1944984, z: -1.6823614}
+      rotation: {x: -0.000000064685395, y: 0.2948336, z: 0.9555486, w: -0.000000059051388}
+      scale: {x: 0.9699765, y: 0.96997696, z: 0.96997696}
+    - name: Bone.046
+      parentName: Bone.006
+      position: {x: -0.08693479, y: 0.1065868, z: 0.068322755}
+      rotation: {x: 0.000000040654452, y: 0.3552066, z: 0.9347878, w: -0.00000015384919}
+      scale: {x: 1.0000007, y: 1.0000007, z: 1}
+    - name: Bone.046_end
+      parentName: Bone.046
+      position: {x: -0, y: 0.06026111, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.034
+      parentName: Bone.046
+      position: {x: -0.088418275, y: 1.479343, z: -1.438305}
+      rotation: {x: 0.00000021424638, y: -0.39783615, z: 0.9174565, w: -0.00000037919054}
+      scale: {x: 0.9699765, y: 0.9699767, z: 0.96997815}
+    - name: Bone.047
+      parentName: Bone.006
+      position: {x: 0.08949903, y: 0.1065868, z: 0.06832265}
+      rotation: {x: 0.00000014796316, y: 0.6977792, z: 0.71631294, w: -0.00000021904435}
+      scale: {x: 1.0000005, y: 1.0000004, z: 1.0000005}
+    - name: Bone.047_end
+      parentName: Bone.047
+      position: {x: -0, y: 0.054987974, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Cylinder.000
+      parentName: Bone.047
+      position: {x: -0.0010402203, y: 0.048053674, z: 0.0004655579}
+      rotation: {x: 0.00000077305623, y: 0.7071069, z: 0.70710665, w: -0.0000006824131}
+      scale: {x: 1.1179602, y: 1.1179606, z: 1.1179602}
+    - name: Icosphere
+      parentName: Bone.047
+      position: {x: 0.08801499, y: 0.00076736923, z: 0.000012064396}
+      rotation: {x: 0.00000100799, y: 0.00000016530971, z: 1, w: 0.00000007549773}
+      scale: {x: 0.96997666, y: 0.96997666, z: 0.9699771}
+    - name: Bone.048
+      parentName: Bone.006
+      position: {x: 0.08949903, y: 0.1065868, z: 0.06832265}
+      rotation: {x: 0.00000006311716, y: 0.87795484, z: 0.47874352, w: -0.00000003837664}
+      scale: {x: 1.0000011, y: 1, z: 1.0000005}
+    - name: Bone.048_end
+      parentName: Bone.048
+      position: {x: -0, y: 0.06462381, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.036
+      parentName: Bone.048
+      position: {x: 0.088014945, y: -1.1945022, z: -1.6823683}
+      rotation: {x: -0.0000002992818, y: 0.2948329, z: 0.9555488, w: -0.00000048568626}
+      scale: {x: 0.9699766, y: 0.9699771, z: 0.9699807}
+    - name: Bone.049
+      parentName: Bone.006
+      position: {x: 0.08949903, y: 0.1065868, z: 0.06832265}
+      rotation: {x: 0.000000040654395, y: 0.3552066, z: 0.9347878, w: -0.0000001538492}
+      scale: {x: 1.0000002, y: 1.0000007, z: 1.0000001}
+    - name: Bone.049_end
+      parentName: Bone.049
+      position: {x: -0, y: 0.06026112, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.035
+      parentName: Bone.049
+      position: {x: 0.0880153, y: 1.4793369, z: -1.438299}
+      rotation: {x: 0.00000023078987, y: -0.39783624, z: 0.91745645, w: -0.00000037201679}
+      scale: {x: 0.9699768, y: 0.9699766, z: 0.9699739}
+    - name: NurbsPath.008
+      parentName: Bone.006
+      position: {x: -0.008544063, y: -0.28183806, z: -0.08753376}
+      rotation: {x: -0.6977778, y: 0.00000018992638, z: 0.00000018501706, w: 0.71631426}
+      scale: {x: 25.24809, y: 25.248096, z: 25.2481}
+    - name: RIG_WitheredFreddy.mo.001
+      parentName: Bone.006
+      position: {x: -0.000010556487, y: -2.0182915, z: -0.027502991}
+      rotation: {x: -0.69777787, y: 0.0000001899264, z: 0.00000018501706, w: 0.71631426}
+      scale: {x: 1, y: 1.0000001, z: 1.0000004}
+    - name: RIG_WitheredFreddy.mo.006
+      parentName: Bone.006
+      position: {x: -0.000010556487, y: -2.0182915, z: -0.027502991}
+      rotation: {x: -0.69777787, y: 0.0000001899264, z: 0.00000018501706, w: 0.71631426}
+      scale: {x: 1, y: 1.0000001, z: 1.0000004}
+    - name: RIG_WitheredFreddy.mo.017
+      parentName: Bone.006
+      position: {x: -0.000010556487, y: -2.0182915, z: -0.027502991}
+      rotation: {x: -0.69777787, y: 0.0000001899264, z: 0.00000018501706, w: 0.71631426}
+      scale: {x: 1, y: 1.0000001, z: 1.0000004}
+    - name: RIG_WitheredFreddy.mo.019
+      parentName: Bone.006
+      position: {x: -0.000010556487, y: -2.0182915, z: -0.027502991}
+      rotation: {x: -0.69777787, y: 0.0000001899264, z: 0.00000018501706, w: 0.71631426}
+      scale: {x: 1, y: 1.0000001, z: 1.0000004}
+    - name: RIG_WitheredFreddy.mo.038
+      parentName: Bone.006
+      position: {x: -0.000010556487, y: -2.0182915, z: -0.027502991}
+      rotation: {x: -0.69777787, y: 0.0000001899264, z: 0.00000018501706, w: 0.71631426}
+      scale: {x: 1, y: 1.0000001, z: 1.0000004}
+    - name: TEMP_WitheredFoxy.mo.002
+      parentName: Bone.006
+      position: {x: 0.00033960296, y: 0.017868442, z: 0.011065483}
+      rotation: {x: -0.72795063, y: 0.00000018179637, z: 0.00000019301025, w: 0.68562955}
+      scale: {x: 0.411065, y: 0.4110649, z: 0.41106552}
+    - name: TEMP_WitheredFoxy.mo.024
+      parentName: Bone.006
+      position: {x: 0.00033960296, y: 0.017868442, z: 0.011065483}
+      rotation: {x: -0.72795063, y: 0.00000018179637, z: 0.00000019301025, w: 0.68562955}
+      scale: {x: 0.411065, y: 0.4110649, z: 0.41106552}
+    - name: Rig_WitheredBonnie.mo.032
+      parentName: Bone.004
+      position: {x: 0.0045622964, y: -1.726193, z: -0.22630659}
+      rotation: {x: -0.0000000013402114, y: 0.6910629, z: 0.7227946, w: -0.000000103171395}
+      scale: {x: 0.9659145, y: 0.9659143, z: 0.9659154}
+    - name: Bone.005
+      parentName: Bone.002
+      position: {x: -0.32744572, y: 0.36150596, z: 0.016555082}
+      rotation: {x: -0.10201819, y: 0.69597703, z: 0.10619639, w: 0.702802}
+      scale: {x: 0.9999998, y: 0.9999999, z: 0.99999976}
+    - name: Bone.005_end
+      parentName: Bone.005
+      position: {x: -0, y: 0.11750679, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.032
+      parentName: Bone.005
+      position: {x: -0.059403867, y: -1.6729497, z: 0.1208668}
+      rotation: {x: -0.4721101, y: -0.4721106, z: -0.5264145, w: 0.52641374}
+      scale: {x: 0.9999998, y: 1.0000004, z: 1.0000004}
+    - name: Bone.007
+      parentName: Bone.002
+      position: {x: 0.32421222, y: 0.36975384, z: 0.011763612}
+      rotation: {x: -0.110966, y: -0.69552785, z: -0.093903765, w: 0.70364034}
+      scale: {x: 1.0000004, y: 1, z: 1.0000002}
+    - name: Bone.007_end
+      parentName: Bone.007
+      position: {x: -0, y: 0.11806631, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.010
+      parentName: Bone.007
+      position: {x: 0.059403967, y: -1.6710958, z: 0.13979651}
+      rotation: {x: -0.4754102, y: 0.47541016, z: 0.5234369, w: 0.52343494}
+      scale: {x: 0.9999999, y: 1, z: 1}
+    - name: Bone.019
+      parentName: Bone.002
+      position: {x: -0.32598767, y: 0.31889457, z: -0.0046536336}
+      rotation: {x: -0.5105125, y: 0.48535144, z: 0.48709843, w: 0.5162811}
+      scale: {x: 0.9999996, y: 0.9999996, z: 0.99999946}
+    - name: Bone.020
+      parentName: Bone.019
+      position: {x: -0.00000009313691, y: 0.32614532, z: -0.00000009253563}
+      rotation: {x: 0.00004185736, y: 0.00020308793, z: 0.06540206, w: 0.997859}
+      scale: {x: 1.0000006, y: 1.0000002, z: 1.0000004}
+    - name: Bone.040
+      parentName: Bone.020
+      position: {x: 0.000000003138557, y: 0.2857923, z: 0.000000021591417}
+      rotation: {x: -0.0019379614, y: 0.00019522267, z: 0.10239755, w: 0.9947416}
+      scale: {x: 1.0000002, y: 1.0000004, z: 1.0000008}
+    - name: Bone.022
+      parentName: Bone.040
+      position: {x: -0.0005899717, y: 0.22536823, z: 0.00000002625522}
+      rotation: {x: -0.06588466, y: 0.0008838794, z: 0.000288162, w: 0.9978268}
+      scale: {x: 0.99999976, y: 0.99999976, z: 0.9999997}
+    - name: Bone.023
+      parentName: Bone.022
+      position: {x: -1.3038516e-10, y: 0.08101407, z: -0.000000057554097}
+      rotation: {x: 0.0000013775583, y: -0.93429154, z: 0.35651, w: -0.0000037392124}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000006}
+    - name: Bone.023_end
+      parentName: Bone.023
+      position: {x: -0, y: 0.09181319, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.024
+      parentName: Bone.040
+      position: {x: -0.08990462, y: 0.22536823, z: 0.000000008635689}
+      rotation: {x: -0.41386586, y: -0.00000009869835, z: -0.00000011439805, w: 0.9103379}
+      scale: {x: 1.0000002, y: 1, z: 1}
+    - name: Bone.025
+      parentName: Bone.024
+      position: {x: -0.0000000032875687, y: 0.08101403, z: -0.000000029287767}
+      rotation: {x: 0.0000012858563, y: -0.9393173, z: 0.34304973, w: -0.0000036849115}
+      scale: {x: 1.0000006, y: 1, z: 1.0000008}
+    - name: Bone.025_end
+      parentName: Bone.025
+      position: {x: -0, y: 0.08726747, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.026
+      parentName: Bone.040
+      position: {x: 0.082579166, y: 0.22536832, z: 0.000000059481245}
+      rotation: {x: -0.07005071, y: -0.11528273, z: -0.052525427, w: 0.9894665}
+      scale: {x: 0.9999999, y: 0.99999964, z: 0.9999998}
+    - name: Bone.027
+      parentName: Bone.026
+      position: {x: -9.3132255e-12, y: 0.08101393, z: 0.000000116280276}
+      rotation: {x: 0.0000015015461, y: -0.92362, z: 0.38330957, w: -0.0000035099135}
+      scale: {x: 0.99999994, y: 1.0000002, z: 1.0000005}
+    - name: Bone.027_end
+      parentName: Bone.027
+      position: {x: -0, y: 0.09345411, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.028
+      parentName: Bone.040
+      position: {x: -0.09791838, y: 0.040150702, z: 0.0000000039162114}
+      rotation: {x: 0.6461823, y: -0.14887847, z: -0.06525913, w: -0.7456708}
+      scale: {x: 1.0000004, y: 1.0000008, z: 1.0000006}
+    - name: Bone.029
+      parentName: Bone.028
+      position: {x: -0.000000009536743, y: 0.08524469, z: 0.0000000667572}
+      rotation: {x: 0.38396007, y: 0.25719985, z: -0.10386583, w: 0.8807013}
+      scale: {x: 0.9999996, y: 0.9999994, z: 0.9999991}
+    - name: Bone.029_end
+      parentName: Bone.029
+      position: {x: -0, y: 0.0988638, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Rig_WitheredBonnie.mo.000
+      parentName: Bone.040
+      position: {x: -0.08544962, y: -0.9068732, z: -1.7567476}
+      rotation: {x: -0.70710397, y: 0.70710963, z: 0.00006227326, w: -0.000008471412}
+      scale: {x: -1.0586748, y: -1.0693684, z: -1.0693682}
+    - name: Rig_WitheredBonnie.mo.040
+      parentName: Bone.040
+      position: {x: -0.08544962, y: -0.9068732, z: -1.7567476}
+      rotation: {x: -0.70710397, y: 0.70710963, z: 0.00006227326, w: -0.000008471412}
+      scale: {x: -1.0586748, y: -1.0693684, z: -1.0693682}
+    - name: TEMP_WitheredFoxy.mo.019
+      parentName: Bone.040
+      position: {x: 0.060251463, y: 0.19255395, z: -1.2095364}
+      rotation: {x: 0.00006208332, y: 0.0000062595004, z: 0.7351548, w: 0.67789936}
+      scale: {x: 0.999454, y: 0.9994544, z: 0.9994546}
+    - name: RIG_WitheredFreddy.mo.025
+      parentName: Bone.020
+      position: {x: -0.14197621, y: -0.64914536, z: -1.5959898}
+      rotation: {x: -0.0014091231, y: -0.0014518255, z: -0.7336158, w: 0.67956144}
+      scale: {x: 1, y: 1, z: 1.0000002}
+    - name: TEMP_WitheredFoxy.mo.018
+      parentName: Bone.020
+      position: {x: 0.1393468, y: 0.4501851, z: -1.2128236}
+      rotation: {x: -0.0014863615, y: 0.0013713388, z: 0.66099995, w: 0.7503833}
+      scale: {x: 0.99945414, y: 0.9994542, z: 0.9994548}
+    - name: TEMP_WitheredFoxy.mo.022
+      parentName: Bone.020
+      position: {x: 0.07774459, y: 0.5745439, z: -1.2646366}
+      rotation: {x: -0.0013936923, y: 0.0014674314, z: 0.7087094, w: 0.7054976}
+      scale: {x: 1.022667, y: 1.022667, z: 1.0226675}
+    - name: Bone.042
+      parentName: Bone.019
+      position: {x: -0.07656658, y: 0.12556507, z: -0.039208222}
+      rotation: {x: 0.055317767, y: -0.6947213, z: 0.716922, w: 0.018036012}
+      scale: {x: 1.0000001, y: 1.0000017, z: 1.0000004}
+    - name: Bone.042_end
+      parentName: Bone.042
+      position: {x: -0, y: 0.43521163, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.022
+      parentName: Bone.042
+      position: {x: -0.15852411, y: 1.5615166, z: 0.4166663}
+      rotation: {x: 0.51880777, y: -0.46730888, z: 0.53190285, w: 0.47910365}
+      scale: {x: 0.9999885, y: 0.9999999, z: 1.0000001}
+    - name: RIG_WitheredFreddy.mo.024
+      parentName: Bone.019
+      position: {x: -0.05691025, y: -0.33544108, z: -1.5961815}
+      rotation: {x: -0.0013609534, y: -0.0012471855, z: -0.6876487, w: 0.72604126}
+      scale: {x: 1, y: 1.0000007, z: 1.0000004}
+    - name: TEMP_WitheredFoxy.mo.020
+      parentName: Bone.019
+      position: {x: 0.08024597, y: 0.46508905, z: -1.2129182}
+      rotation: {x: -0.0012779601, y: 0.0013315858, z: 0.7086135, w: 0.7055945}
+      scale: {x: 0.999454, y: 0.999455, z: 0.9994549}
+    - name: TEMP_WitheredFoxy.mo.021
+      parentName: Bone.019
+      position: {x: 0.08332195, y: -0.26460797, z: -1.657001}
+      rotation: {x: -0.0012779573, y: 0.0013316077, z: 0.70861137, w: 0.7055966}
+      scale: {x: 1.0069172, y: 1.0069177, z: 1.0069174}
+    - name: Bone.021
+      parentName: Bone.002
+      position: {x: 0.32662377, y: 0.31889457, z: -0.0046536284}
+      rotation: {x: -0.47710603, y: -0.449914, z: -0.5198606, w: 0.5474415}
+      scale: {x: 1.0000006, y: 1.0000004, z: 1.0000002}
+    - name: Bone.030
+      parentName: Bone.021
+      position: {x: -0.000000009536743, y: 0.3243549, z: 0.00000001013279}
+      rotation: {x: -0.0008627624, y: 0.11997744, z: 0.06531634, w: -0.9906253}
+      scale: {x: 1.0000004, y: 1.0000004, z: 1.0000006}
+    - name: Bone.039
+      parentName: Bone.030
+      position: {x: 0.0000000080466265, y: 0.28738046, z: 0.000000007599592}
+      rotation: {x: -0.0000066871294, y: 0.05385847, z: 0.038062178, w: 0.9978229}
+      scale: {x: 1.0000004, y: 0.99999994, z: 1.0000002}
+    - name: Bone.031
+      parentName: Bone.039
+      position: {x: 0.00058996986, y: 0.22099237, z: 0.000000035645932}
+      rotation: {x: -0.0002636709, y: -0.9977481, z: 0.06706735, w: -0.0008445194}
+      scale: {x: 1.0000008, y: 1.0000011, z: 1.0000006}
+    - name: Bone.032
+      parentName: Bone.031
+      position: {x: 5.5879353e-11, y: 0.08461095, z: -0.00000007372404}
+      rotation: {x: 0.0000017660996, y: 0.92535174, z: 0.3791097, w: 0.0000034527293}
+      scale: {x: 0.99999994, y: 1.0000005, z: 1.0000002}
+    - name: Bone.032_end
+      parentName: Bone.032
+      position: {x: -0, y: 0.09181464, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.033
+      parentName: Bone.039
+      position: {x: 0.08990463, y: 0.2209924, z: 0.000000003548339}
+      rotation: {x: 0.00000022777188, y: -0.91990507, z: 0.39214122, w: -0.0000006109476}
+      scale: {x: 1.0000004, y: 1.0000011, z: 1.0000005}
+    - name: Bone.034
+      parentName: Bone.033
+      position: {x: -3.352761e-10, y: 0.084610924, z: -0.000000100885515}
+      rotation: {x: 0.0000016843442, y: 0.9312279, z: 0.36443758, w: 0.0000033016688}
+      scale: {x: 1.0000001, y: 0.99999994, z: 1.0000002}
+    - name: Bone.034_end
+      parentName: Bone.034
+      position: {x: -0, y: 0.087270275, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.035
+      parentName: Bone.039
+      position: {x: -0.08257918, y: 0.2209923, z: 0.00000004449859}
+      rotation: {x: 0.0000003320787, y: -0.91990495, z: 0.39214158, w: -0.00000078603625}
+      scale: {x: 1.0000004, y: 1.0000007, z: 1.0000005}
+    - name: Bone.036
+      parentName: Bone.035
+      position: {x: 0.0000000037904826, y: 0.084610954, z: 0.000000016421545}
+      rotation: {x: 0.0000015888866, y: 0.91286314, z: 0.4082658, w: 0.0000022040044}
+      scale: {x: 0.9999999, y: 1.0000001, z: 1.0000006}
+    - name: Bone.036_end
+      parentName: Bone.036
+      position: {x: -0, y: 0.09350136, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.037
+      parentName: Bone.039
+      position: {x: 0.097918384, y: 0.017253159, z: 0.00000007958151}
+      rotation: {x: -0.12596735, y: -0.76158607, z: 0.63102895, w: -0.076950364}
+      scale: {x: 1.0000004, y: 1.0000001, z: 1.0000002}
+    - name: Bone.038
+      parentName: Bone.037
+      position: {x: -0, y: 0.085464105, z: 0.0000002092123}
+      rotation: {x: -0.10989848, y: 0.51543015, z: -0.3897319, w: 0.75522393}
+      scale: {x: 1.0000004, y: 1.0000011, z: 1.0000008}
+    - name: Bone.038_end
+      parentName: Bone.038
+      position: {x: -0, y: 0.10359684, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Rig_WitheredBonnie.mo.002
+      parentName: Bone.039
+      position: {x: 0.08542957, y: -0.906365, z: -1.75674}
+      rotation: {x: -0.000008174643, y: -0.000056259534, z: 0.7071078, w: 0.7071058}
+      scale: {x: 1.0586754, y: 1.0693685, z: 1.069368}
+    - name: Rig_WitheredBonnie.mo.003
+      parentName: Bone.039
+      position: {x: 0.08542957, y: -0.906365, z: -1.75674}
+      rotation: {x: -0.000008174643, y: -0.000056259534, z: 0.7071078, w: 0.7071058}
+      scale: {x: 1.0586754, y: 1.0693685, z: 1.069368}
+    - name: RIG_WitheredFreddy.mo
+      parentName: Bone.039
+      position: {x: 0.012479524, y: -0.95963764, z: -1.6212988}
+      rotation: {x: -0.0000081746275, y: -0.000056259523, z: 0.7071078, w: 0.7071058}
+      scale: {x: 1.0000006, y: 1.0000001, z: 0.99999946}
+    - name: RIG_WitheredFreddy.mo.023
+      parentName: Bone.039
+      position: {x: 0.012479524, y: -0.95963764, z: -1.6212988}
+      rotation: {x: -0.0000081746275, y: -0.000056259523, z: 0.7071078, w: 0.7071058}
+      scale: {x: 1.0000006, y: 1.0000001, z: 0.99999946}
+    - name: Sphere
+      parentName: Bone.039
+      position: {x: 0.25775293, y: 0.17163886, z: -0.076289244}
+      rotation: {x: 0.49999365, y: 0.49996087, z: 0.5000406, w: 0.500005}
+      scale: {x: -8.757294, y: -8.757284, z: -8.75729}
+    - name: TEMP_WitheredFoxy.mo.006
+      parentName: Bone.039
+      position: {x: -0.059263963, y: 0.19346733, z: 1.2110679}
+      rotation: {x: 0.73515844, y: 0.6778953, z: 0.00005652979, w: 0.0000053788513}
+      scale: {x: 0.999455, y: 0.9994547, z: 0.99945396}
+    - name: RIG_WitheredFreddy.mo.030
+      parentName: Bone.030
+      position: {x: -0.030764278, y: -0.64805096, z: -1.6019756}
+      rotation: {x: 0.038075816, y: 0.038029425, z: 0.7324827, w: 0.6786554}
+      scale: {x: 1.000001, y: 1.0000004, z: 0.9999998}
+    - name: TEMP_WitheredFoxy.mo.005
+      parentName: Bone.030
+      position: {x: -0.007882614, y: 0.4627798, z: 1.2143555}
+      rotation: {x: 0.66011834, y: 0.7492315, z: -0.037065092, w: -0.039015535}
+      scale: {x: 0.9994552, y: 0.9994546, z: 0.9994544}
+    - name: TEMP_WitheredFoxy.mo.010
+      parentName: Bone.030
+      position: {x: 0.05886875, y: 0.58752686, z: 1.2582532}
+      rotation: {x: 0.707759, y: 0.7044013, z: -0.03954001, w: -0.036505148}
+      scale: {x: 1.0226682, y: 1.0226678, z: 1.0226672}
+    - name: RIG_WitheredFreddy.mo.029
+      parentName: Bone.021
+      position: {x: 0.26784563, y: -0.3361356, z: -1.574564}
+      rotation: {x: -0.047029924, y: -0.046982273, z: 0.68593246, w: 0.72462237}
+      scale: {x: 1.0000008, y: 1.0000001, z: 0.9999996}
+    - name: TEMP_WitheredFoxy.mo.008
+      parentName: Bone.021
+      position: {x: -0.23856875, y: 0.4748897, z: 1.188058}
+      rotation: {x: 0.7072355, y: 0.70384574, z: 0.045790933, w: 0.04819028}
+      scale: {x: 0.99945486, y: 0.9994543, z: 0.9994541}
+    - name: TEMP_WitheredFoxy.mo.009
+      parentName: Bone.021
+      position: {x: -0.30146053, y: -0.25150248, z: 1.6331161}
+      rotation: {x: 0.70723546, y: 0.7038458, z: 0.045790944, w: 0.04819027}
+      scale: {x: 1.0069177, y: 1.0069172, z: 1.0069165}
+    - name: RIG_WitheredFreddy.mo.005
+      parentName: Bone.002
+      position: {x: -0.000010561211, y: -1.2793664, z: 0.05904466}
+      rotation: {x: -0.7045427, y: 2.5221216e-12, z: -0.0000000070297053, w: 0.7096616}
+      scale: {x: 1, y: 1.0000004, z: 1}
+    - name: RIG_WitheredFreddy.mo.007
+      parentName: Bone.002
+      position: {x: 0.0030706418, y: -1.2708497, z: 0.054240737}
+      rotation: {x: -0.7045427, y: 2.5221216e-12, z: -0.0000000070297053, w: 0.7096616}
+      scale: {x: 1, y: 1.0000004, z: 1}
+    - name: RIG_WitheredFreddy.mo.008
+      parentName: Bone.002
+      position: {x: 0.0051284838, y: -1.2704028, z: 0.053983096}
+      rotation: {x: -0.7045427, y: 2.5221216e-12, z: -0.0000000070297053, w: 0.7096616}
+      scale: {x: 1, y: 1.0000004, z: 1}
+    - name: RIG_WitheredFreddy.mo.020
+      parentName: Bone.002
+      position: {x: -0.000010561229, y: -1.281974, z: 0.058376607}
+      rotation: {x: -0.7045427, y: 2.5221216e-12, z: -0.0000000070297053, w: 0.7096616}
+      scale: {x: 1, y: 1.0000004, z: 1}
+    - name: RIG_WitheredFreddy.mo.039
+      parentName: Bone.002
+      position: {x: 0.0030706418, y: -1.2708497, z: 0.054240737}
+      rotation: {x: -0.7045427, y: 2.5221216e-12, z: -0.0000000070297053, w: 0.7096616}
+      scale: {x: 1, y: 1.0000004, z: 1}
+    - name: TEMP_WitheredFoxy.mo.012
+      parentName: Bone.002
+      position: {x: -0.0010195043, y: 0.13270961, z: -1.1429154}
+      rotation: {x: 0.0036194595, y: -0.000000008734585, z: 0.000000006186218, w: 0.99999344}
+      scale: {x: 1.1079935, y: 1.1079935, z: 1.1079938}
+    - name: TEMP_WitheredFoxy.mo.014
+      parentName: Bone.002
+      position: {x: -0.0010195043, y: 0.13270961, z: -1.1429154}
+      rotation: {x: 0.0036194595, y: -0.000000008734585, z: 0.000000006186218, w: 0.99999344}
+      scale: {x: 1.1079935, y: 1.1079935, z: 1.1079938}
+    - name: TEMP_WitheredFoxy.mo.016
+      parentName: Bone.002
+      position: {x: -0.0010195047, y: 0.13270961, z: -1.1429154}
+      rotation: {x: 0.0036196979, y: 0.00000001275309, z: -0.000000012362565, w: 0.99999344}
+      scale: {x: 1.1079935, y: 1.1079935, z: 1.1079938}
+    - name: TEMP_WitheredFoxy.mo.017
+      parentName: Bone.002
+      position: {x: -0.0010195043, y: 0.13270961, z: -1.1429154}
+      rotation: {x: 0.0036194595, y: -0.000000008734585, z: 0.000000006186218, w: 0.99999344}
+      scale: {x: 1.1079935, y: 1.1079935, z: 1.1079938}
+    - name: TEMP_WitheredFoxy.mo.042
+      parentName: Bone.002
+      position: {x: -0.0010195047, y: 0.13270961, z: -1.1429154}
+      rotation: {x: 0.0036196979, y: 0.00000001275309, z: -0.000000012362565, w: 0.99999344}
+      scale: {x: 1.1079935, y: 1.1079935, z: 1.1079938}
+    - name: TEMP_WitheredFoxy.mo.065
+      parentName: Bone.002
+      position: {x: -0.0010195043, y: 0.13270961, z: -1.1429154}
+      rotation: {x: 0.0036194595, y: -0.000000008734585, z: 0.000000006186218, w: 0.99999344}
+      scale: {x: 1.1079935, y: 1.1079935, z: 1.1079938}
+    - name: Bone.003
+      parentName: Bone
+      position: {x: -0.1663767, y: -0.11670685, z: 0.0028679052}
+      rotation: {x: 0.99566454, y: -0.02355113, z: 0.0007100553, w: 0.08998317}
+      scale: {x: 1.0000013, y: 0.9999927, z: 1.0000216}
+    - name: Bone.013
+      parentName: Bone.003
+      position: {x: -0.00000002812594, y: 0.47636095, z: 0.000000092573465}
+      rotation: {x: 0.13462453, y: -0.0070300517, z: -0.0010085647, w: 0.99087125}
+      scale: {x: 0.9999996, y: 1.0000043, z: 0.99999577}
+    - name: Bone.014
+      parentName: Bone.013
+      position: {x: 0.000000015497207, y: 0.48816076, z: -8.1956386e-10}
+      rotation: {x: 0.013896099, y: 0.6743497, z: -0.73805094, w: -0.018445674}
+      scale: {x: 1.0000002, y: 0.9999975, z: 1.0000031}
+    - name: Bone.014_end
+      parentName: Bone.014
+      position: {x: -0, y: 0.20814483, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.013
+      parentName: Bone.014
+      position: {x: -0.21120769, y: 0.023293877, z: -0.13945319}
+      rotation: {x: -0.00000007096092, y: -0.00000009685871, z: 1, w: -0.00000031391647}
+      scale: {x: 0.99999946, y: 0.99999005, z: 1.0000024}
+    - name: TEMP_WitheredFoxy.mo.003
+      parentName: Bone.014
+      position: {x: -0.0010159874, y: -0.03654722, z: -0.11661264}
+      rotation: {x: -0.00000007096091, y: -0.00000009685867, z: 1, w: -0.00000031391647}
+      scale: {x: 0.4534744, y: 0.44589752, z: 0.44590303}
+    - name: TEMP_WitheredFoxy.mo.004
+      parentName: Bone.014
+      position: {x: -0.0010159874, y: -0.031214656, z: -0.11661264}
+      rotation: {x: -0.00000007096091, y: -0.00000009685867, z: 1, w: -0.00000031391647}
+      scale: {x: 0.4534744, y: 0.44589752, z: 0.44590303}
+    - name: RIG_WitheredFreddy.mo.027
+      parentName: Bone.013
+      position: {x: 0.21699797, y: 0.6154611, z: -0.036124114}
+      rotation: {x: 0.67441326, y: -0.014286284, z: -0.016984066, w: 0.7380205}
+      scale: {x: 0.99999917, y: 0.99999, z: 1.0000023}
+    - name: TEMP_WitheredFoxy.mo.007
+      parentName: Bone.013
+      position: {x: 0.13672097, y: 0.6633253, z: 0.35024676}
+      rotation: {x: 0.70102316, y: 0.0039610397, z: -0.00044011796, w: 0.7131274}
+      scale: {x: 1.1077443, y: 1.1077344, z: 1.1077473}
+    - name: TEMP_WitheredFoxy.mo.046
+      parentName: Bone.013
+      position: {x: 0.13723876, y: 0.66016155, z: 0.34899113}
+      rotation: {x: 0.7010231, y: 0.0039610425, z: -0.00044011895, w: 0.71312743}
+      scale: {x: 1.1144934, y: 1.1144835, z: 1.1144966}
+    - name: TEMP_WitheredFoxy.mo.047
+      parentName: Bone.013
+      position: {x: 0.13724524, y: 0.66051376, z: 0.35030377}
+      rotation: {x: 0.7010231, y: 0.0039610425, z: -0.00044011895, w: 0.71312743}
+      scale: {x: 1.1144934, y: 1.1144835, z: 1.1144966}
+    - name: Bone.050
+      parentName: Bone.003
+      position: {x: 0.008786195, y: 0.33977523, z: -0.14855352}
+      rotation: {x: 0.024972346, y: 0.9995738, z: 0.015114056, w: 0.00037780748}
+      scale: {x: 1.0000004, y: 1.0000011, z: 1}
+    - name: Bone.050_end
+      parentName: Bone.050
+      position: {x: -0, y: 0.4102702, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.021
+      parentName: Bone.050
+      position: {x: -0.17337978, y: 0.7557085, z: -0.25784895}
+      rotation: {x: 0.00006499182, y: -0.6521463, z: 0.7580927, w: 0.0008493288}
+      scale: {x: 0.9999995, y: 1.0000057, z: 1.000004}
+    - name: RIG_WitheredFreddy.mo.026
+      parentName: Bone.003
+      position: {x: 0.21927916, y: 1.0777521, z: 0.13202135}
+      rotation: {x: 0.7676478, y: -0.018328244, z: -0.016051335, w: 0.6404087}
+      scale: {x: 0.9999991, y: 0.9999886, z: 1.0000038}
+    - name: TEMP_WitheredFoxy.mo.031
+      parentName: Bone.003
+      position: {x: 0.18422832, y: 1.0627255, z: 0.31903607}
+      rotation: {x: 0.7052469, y: -0.016777229, z: -0.017686632, w: 0.7085425}
+      scale: {x: 0.99591506, y: 0.9959055, z: 0.99591935}
+    - name: Bone.015
+      parentName: Bone
+      position: {x: 0.16636316, y: -0.11670685, z: 0.0028678258}
+      rotation: {x: 0.9956633, y: 0.023580462, z: -0.001145849, w: 0.089984566}
+      scale: {x: 1.0000012, y: 0.9999949, z: 1.0000188}
+    - name: Bone.016
+      parentName: Bone.015
+      position: {x: -0.00000003580004, y: 0.47633928, z: -0.000000010319054}
+      rotation: {x: 0.13460109, y: 0.006858584, z: 0.00062074146, w: 0.99087596}
+      scale: {x: 1, y: 1.000004, z: 0.99999684}
+    - name: Bone.017
+      parentName: Bone.016
+      position: {x: -0.0000000025704503, y: 0.48818907, z: 0.000000013262033}
+      rotation: {x: -0.014590477, y: 0.67436683, z: -0.7380271, w: 0.018233918}
+      scale: {x: 1, y: 0.9999977, z: 1.0000018}
+    - name: Bone.017_end
+      parentName: Bone.017
+      position: {x: -0, y: 0.20814987, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RIG_WitheredFreddy.mo.012
+      parentName: Bone.017
+      position: {x: 0.2115844, y: 0.023293685, z: -0.13946484}
+      rotation: {x: -0.00000010445417, y: 0.00000013038112, z: 1, w: -0.00000067154434}
+      scale: {x: 0.9999966, y: 0.99996066, z: 1.0000106}
+    - name: TEMP_WitheredFoxy.mo.000
+      parentName: Bone.017
+      position: {x: 0.0015252113, y: -0.031214064, z: -0.1166242}
+      rotation: {x: -0.0000007212297, y: 1, z: -0.000000075497844, w: 0.00000007549795}
+      scale: {x: -0.44893834, y: -0.44588435, z: -0.44590664}
+    - name: TEMP_WitheredFoxy.mo.001
+      parentName: Bone.017
+      position: {x: 0.0015252113, y: -0.036546476, z: -0.1166242}
+      rotation: {x: -0.0000007212297, y: 1, z: -0.000000075497844, w: 0.00000007549795}
+      scale: {x: -0.44893834, y: -0.44588435, z: -0.44590664}
+    - name: RIG_WitheredFreddy.mo.028
+      parentName: Bone.016
+      position: {x: -0.21753539, y: 0.615248, z: -0.035986055}
+      rotation: {x: 0.6744339, y: 0.0148688005, z: 0.01719732, w: 0.7379852}
+      scale: {x: 0.99999666, y: 0.99996024, z: 1.0000104}
+    - name: TEMP_WitheredFoxy.mo.011
+      parentName: Bone.016
+      position: {x: -0.14077917, y: 0.65997314, z: 0.35059643}
+      rotation: {x: -0.7131132, y: -0.0037087193, z: 0.000214447, w: 0.7010391}
+      scale: {x: -1.1186553, y: -1.1077095, z: -1.1091994}
+    - name: TEMP_WitheredFoxy.mo.015
+      parentName: Bone.016
+      position: {x: -0.14156716, y: 0.65686715, z: 0.3493342}
+      rotation: {x: -0.71311504, y: -0.003708739, z: 0.0002144218, w: 0.70103717}
+      scale: {x: -1.1254712, y: -1.1144584, z: -1.1159573}
+    - name: TEMP_WitheredFoxy.mo.025
+      parentName: Bone.016
+      position: {x: -0.14155258, y: 0.65721816, z: 0.35064712}
+      rotation: {x: -0.71311504, y: -0.003708739, z: 0.0002144218, w: 0.70103717}
+      scale: {x: -1.1254712, y: -1.1144584, z: -1.1159573}
+    - name: RIG_WitheredFreddy.mo.014
+      parentName: Bone.015
+      position: {x: -0.21885358, y: 1.0778521, z: 0.13205215}
+      rotation: {x: 0.7676346, y: 0.018315941, z: 0.015790287, w: 0.64043146}
+      scale: {x: 0.9999973, y: 0.9999516, z: 1.0000186}
+    - name: TEMP_WitheredFoxy.mo.013
+      parentName: Bone.015
+      position: {x: -0.18458684, y: 1.0627853, z: 0.31904596}
+      rotation: {x: -0.70856196, y: -0.017519547, z: 0.016861033, w: 0.70522964}
+      scale: {x: -1.0039226, y: -0.995871, z: -0.9959316}
+    - name: RIG_WitheredFreddy.mo.011
+      parentName: Bone
+      position: {x: -0.000010531728, y: -1.2099487, z: 0.06765397}
+      rotation: {x: -0.7071082, y: 0.000000084307835, z: 0.00000008430187, w: 0.7071054}
+      scale: {x: 1, y: 0.9999996, z: 1}
+    - name: TEMP_WitheredFoxy.mo.041
+      parentName: Bone
+      position: {x: 0.0009346482, y: 0.25619546, z: -1.2404758}
+      rotation: {x: -0.0000019376944, y: 0.00000013040122, z: 0.0000000074384188, w: 1}
+      scale: {x: 1.1936599, y: 1.1936599, z: 1.1936594}
+    - name: TEMP_WitheredFoxy.mo.043
+      parentName: Bone
+      position: {x: 0.0009347043, y: 0.18644981, z: -1.00515}
+      rotation: {x: -0.0000019376944, y: 0.00000013040122, z: 0.0000000074384214, w: 1}
+      scale: {x: 1.0799952, y: 0.96790135, z: 0.96790093}
+    - name: TEMP_WitheredFoxy.mo.044
+      parentName: Bone
+      position: {x: 0.0009346482, y: 0.25619546, z: -1.2404758}
+      rotation: {x: -0.0000019376944, y: 0.00000013040122, z: 0.0000000074384188, w: 1}
+      scale: {x: 1.1936599, y: 1.1936599, z: 1.1936594}
+    - name: Bone.052
+      parentName: Armature
+      position: {x: -0.2112183, y: -0.044359684, z: -1.0704988}
+      rotation: {x: 0.00000008940697, y: 3.6379792e-12, z: -3.6379786e-12, w: 1}
+      scale: {x: 1, y: 1.0000002, z: 1.0000002}
+    - name: Bone.018
+      parentName: Bone.052
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -6.104058e-17, y: -1.3234891e-23, z: 1, w: 3.252606e-19}
+      scale: {x: 1.0000007, y: 1.0000001, z: 1.0000001}
+    - name: Bone.018_end
+      parentName: Bone.018
+      position: {x: -0, y: 0.24734338, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.053
+      parentName: Armature
+      position: {x: 0.21157432, y: -0.044359684, z: -1.0704988}
+      rotation: {x: 0.00000008940697, y: 3.6379792e-12, z: -3.6379786e-12, w: 1}
+      scale: {x: 1, y: 1.0000002, z: 1.0000002}
+    - name: Bone.051
+      parentName: Bone.053
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -6.104058e-17, y: -1.3234891e-23, z: 1, w: 3.252606e-19}
+      scale: {x: 1.0000007, y: 1.0000001, z: 1.0000001}
+    - name: Bone.051_end
+      parentName: Bone.051
+      position: {x: -0, y: 0.24734338, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.054
+      parentName: Armature
+      position: {x: -0.19016425, y: -0.43489105, z: -0.58476394}
+      rotation: {x: 3.637918e-12, y: -0.00000008940697, z: 1, w: 3.637979e-12}
+      scale: {x: 1.0000004, y: 1.0000002, z: 1.0000002}
+    - name: Bone.054_end
+      parentName: Bone.054
+      position: {x: -0, y: 0.24983627, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.055
+      parentName: Armature
+      position: {x: 0.18981083, y: -0.43489105, z: -0.58476394}
+      rotation: {x: 3.637918e-12, y: -0.00000008940697, z: 1, w: 3.637979e-12}
+      scale: {x: 1.0000004, y: 1.0000002, z: 1.0000002}
+    - name: Bone.055_end
+      parentName: Bone.055
+      position: {x: -0, y: 0.24983627, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.056
+      parentName: Armature
+      position: {x: -0.6516501, y: 0.2518153, z: 0.38864237}
+      rotation: {x: 0.00000008940697, y: 3.6379792e-12, z: -3.6379786e-12, w: 1}
+      scale: {x: 1, y: 1.0000002, z: 1.0000002}
+    - name: Bone.056_end
+      parentName: Bone.056
+      position: {x: -0, y: 0.17436282, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.057
+      parentName: Armature
+      position: {x: -0.93660474, y: 0.0028318928, z: 0.38982233}
+      rotation: {x: 0.00000008940697, y: 3.6379792e-12, z: -3.6379786e-12, w: 1}
+      scale: {x: 1, y: 1.0000002, z: 1.0000002}
+    - name: Bone.057_end
+      parentName: Bone.057
+      position: {x: -0, y: 0.17436282, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.058
+      parentName: Armature
+      position: {x: 0.650493, y: 0.2518153, z: 0.38864237}
+      rotation: {x: 0.00000008940697, y: 3.6379792e-12, z: -3.6379786e-12, w: 1}
+      scale: {x: 1, y: 1.0000002, z: 1.0000002}
+    - name: Bone.058_end
+      parentName: Bone.058
+      position: {x: -0, y: 0.17436282, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone.059
+      parentName: Armature
+      position: {x: 0.9370406, y: 0.0028318928, z: 0.38982233}
+      rotation: {x: 0.00000008940697, y: 3.6379792e-12, z: -3.6379786e-12, w: 1}
+      scale: {x: 1, y: 1.0000002, z: 1.0000002}
+    - name: Bone.059_end
+      parentName: Bone.059
+      position: {x: -0, y: 0.17436282, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Camera
+      parentName: Withered Freddy(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.00000005960465, y: 0.7071068, z: -0.7071068, w: 0.00000005960465}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Camera.001
+      parentName: Withered Freddy(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.00000005960465, y: 0.7071068, z: -0.7071068, w: 0.00000005960465}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Camera.002
+      parentName: Withered Freddy(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.00000005960465, y: 0.7071068, z: -0.7071068, w: 0.00000005960465}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Camera.003
+      parentName: Withered Freddy(Clone)
+      position: {x: 143.06094, y: 299.06116, z: 429.2069}
+      rotation: {x: 0.015822636, y: -0.9808684, z: 0.10779692, w: 0.16132797}
+      scale: {x: 100, y: 99.99999, z: 99.99999}
+    - name: Camera.004
+      parentName: Withered Freddy(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.00000005960465, y: 0.7071068, z: -0.7071068, w: 0.00000005960465}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Camera.005
+      parentName: Withered Freddy(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.00000005960465, y: 0.7071068, z: -0.7071068, w: 0.00000005960465}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Cube.000
+      parentName: Withered Freddy(Clone)
+      position: {x: 1.1641532e-10, y: 177.03029, z: -5.740158}
+      rotation: {x: -0.70710677, y: -4.0884433e-20, z: -5.144879e-12, w: 0.7071068}
+      scale: {x: 2272.72, y: 2272.72, z: 2272.72}
+    - name: Cube.080
+      parentName: Withered Freddy(Clone)
+      position: {x: 1.1641532e-10, y: 177.03029, z: -5.740158}
+      rotation: {x: -0.70710677, y: -4.0884433e-20, z: -5.144879e-12, w: 0.7071068}
+      scale: {x: 2272.72, y: 2272.72, z: 2272.72}
+    - name: Empty
+      parentName: Withered Freddy(Clone)
+      position: {x: -41.649063, y: 35.20361, z: -14.077006}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 78.16127, y: 78.16127, z: 78.16127}
+    - name: Sun
+      parentName: Withered Freddy(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Sun.001
+      parentName: Withered Freddy(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Sun.002
+      parentName: Withered Freddy(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+      scale: {x: 100, y: 100, z: 100}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 0
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
