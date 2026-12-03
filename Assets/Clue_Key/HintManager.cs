@@ -13,7 +13,7 @@ public class HintManager : MonoBehaviour
     TMP_Text text;
 
     public bool AllHintsFound => found >= totalHints;
-
+    public int FoundCount => found;
     void Awake()
     {
         BuildUI();

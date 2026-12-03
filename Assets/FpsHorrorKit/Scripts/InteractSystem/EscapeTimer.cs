@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -74,16 +73,6 @@ public class EscapeTimer : MonoBehaviour
             running = false;
             text.gameObject.SetActive(false);
             onTimeout.Invoke();
-            QuitGame();
         }
-    }
-
-    public static void QuitGame()
-    {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
     }
 }
