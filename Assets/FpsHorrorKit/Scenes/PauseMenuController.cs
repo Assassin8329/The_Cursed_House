@@ -9,6 +9,12 @@ public class PauseMenuController : MonoBehaviour
     {
         pauseMenu.SetActive(false);
         Time.timeScale = 1f;
+
+        // Hide cursor when gameplay starts
+        if (CustomCursor.Instance != null)
+        {
+            CustomCursor.Instance.HideGameCursor();
+        }
     }
 
     void Update()
@@ -26,12 +32,24 @@ public class PauseMenuController : MonoBehaviour
     {
         pauseMenu.SetActive(true);
         Time.timeScale = 0f;
+
+        // Show bloody hand cursor
+        if (CustomCursor.Instance != null)
+        {
+            CustomCursor.Instance.ShowMenuCursor();
+        }
     }
 
     public void ResumeGame()
     {
         pauseMenu.SetActive(false);
         Time.timeScale = 1f;
+
+        // Hide cursor and lock mouse
+        if (CustomCursor.Instance != null)
+        {
+            CustomCursor.Instance.HideGameCursor();
+        }
     }
 
     public void RestartGame()
