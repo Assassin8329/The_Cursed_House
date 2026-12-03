@@ -1,26 +1,54 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 using TMPro;
 
 public class HintManager : MonoBehaviour
 {
-    public TMP_Text hintText;
     public float showSeconds = 5f;
     public int totalHints = 3;
 
     int found;
     Coroutine current;
+    TMP_Text text;
 
     public bool AllHintsFound => found >= totalHints;
 
+    void Awake()
+    {
+        BuildUI();
+    }
+
+    void BuildUI()
+    {
+        var canvasObj = new GameObject("HintCanvas");
+        canvasObj.transform.SetParent(transform, false);
+        var canvas = canvasObj.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvasObj.AddComponent<CanvasScaler>();
+
+        var textObj = new GameObject("HintText");
+        textObj.transform.SetParent(canvasObj.transform, false);
+        text = textObj.AddComponent<TextMeshProUGUI>();
+        text.fontSize = 36;
+        text.alignment = TextAlignmentOptions.Bottom;
+        text.color = Color.white;
+
+        var rect = textObj.transform as RectTransform;
+        rect.anchorMin = new Vector2(0.1f, 0.1f);
+        rect.anchorMax = new Vector2(0.9f, 0.3f);
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+
+        textObj.SetActive(false);
+    }
+
     void Start()
     {
-        // Hint 1: shown when the game starts
         found = 1;
         Show("Find the key. You have two minutes.");
     }
 
-    // Called by HintZone triggers (hints 2 and 3)
     public void ShowZoneHint(string message)
     {
         found++;
@@ -35,9 +63,9 @@ public class HintManager : MonoBehaviour
 
     IEnumerator ShowRoutine(string message)
     {
-        hintText.text = message;
-        hintText.gameObject.SetActive(true);
+        text.text = message;
+        text.gameObject.SetActive(true);
         yield return new WaitForSeconds(showSeconds);
-        hintText.gameObject.SetActive(false);
+        text.gameObject.SetActive(false);
     }
 }
