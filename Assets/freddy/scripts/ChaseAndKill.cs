@@ -4,8 +4,6 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public class ChaseAndKill : MonoBehaviour
 {
-    public Transform target;
-    public float touchDistance = 1.5f;
     public DeathVideo deathVideo;
 
     NavMeshAgent agent;
@@ -14,28 +12,28 @@ public class ChaseAndKill : MonoBehaviour
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+
+        if (deathVideo == null)
+            deathVideo = FindFirstObjectByType<DeathVideo>();
     }
 
-    void Update()
+    // Called by MonsterChase on catch. Does not move the ghost.
+    public void Kill()
     {
-        if (dead || target == null) return;
+        if (dead) return;
+        dead = true;
 
-        agent.SetDestination(target.position);
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.ResetPath();
+        }
 
-        if (Vector3.Distance(transform.position, target.position) < touchDistance)
-            Die();
+        GhostAudio ghostAudio = GetComponent<GhostAudio>();
+        if (ghostAudio != null) ghostAudio.enabled = false;
+
+        GameFlow.SilenceAll();
+
+        if (deathVideo != null) deathVideo.Play();
     }
-
-    void Die()
-{
-    dead = true;
-    agent.isStopped = true;
-
-    GhostAudio ghost = GetComponent<GhostAudio>();
-    if (ghost != null) ghost.enabled = false;
-
-    GameFlow.SilenceAll();
-
-    if (deathVideo != null) deathVideo.Play();
-}
 }

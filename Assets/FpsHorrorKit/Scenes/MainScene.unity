@@ -9249,6 +9249,7 @@ GameObject:
   - component: {fileID: 358396016}
   - component: {fileID: 358396018}
   - component: {fileID: 358396017}
+  - component: {fileID: 358396019}
   m_Layer: 0
   m_Name: Ghost
   m_TagString: Untagged
@@ -9265,7 +9266,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 358396007}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 1
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -9277,7 +9278,7 @@ NavMeshAgent:
   m_Height: 2
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
+  m_ObstacleAvoidanceType: 1
 --- !u!136 &358396012
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -9372,6 +9373,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3623991411961682384}
+  - {fileID: 572882725}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &358396016
@@ -9386,8 +9388,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7718307370e14dfbac7ae7928a7e0c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WalkAndAttack
-  target: {fileID: 658617851}
-  touchDistance: 1.5
   deathVideo: {fileID: 1570117381}
 --- !u!114 &358396017
 MonoBehaviour:
@@ -9405,8 +9405,7 @@ MonoBehaviour:
   heartbeat: {fileID: 8300000, guid: ef231f10ea301483da37e6c6ff5c1ae8, type: 3}
   seeYou: {fileID: 8300000, guid: dd4beac12f9ed484fb489ac1b550a7c7, type: 3}
   maxRange: 25
-  hearRange: 30000
-  sightRange: 200
+  detectRange: 8
   slowInterval: 2
   fastInterval: 0.25
 --- !u!82 &358396018
@@ -9506,6 +9505,39 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &358396019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 358396007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d75e7941c77dc14aafaf494a22b8ac3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrannyMonsterAI
+  player: {fileID: 658617851}
+  eyes: {fileID: 572882725}
+  alwaysAware: 1
+  sightRange: 15
+  hearRange: 6
+  fieldOfView: 120
+  loseSightTime: 4
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  walkSpeed: 2
+  chaseSpeed: 7
+  turnSpeed: 720
+  repathInterval: 0.2
+  predictTime: 0.6
+  sampleRadius: 5
+  patrolRadius: 10
+  teleportDistance: 100
+  teleportLandDistance: 15
+  catchDistance: 1.2
+  debugLog: 1
 --- !u!1001 &359308410
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11119,9 +11151,9 @@ Light:
   m_GameObject: {fileID: 403918956}
   m_Enabled: 1
   serializedVersion: 12
-  m_Type: 0
+  m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 276.92188
+  m_Intensity: 141.33946
   m_Range: 10
   m_SpotAngle: 53.910446
   m_InnerSpotAngle: 48.597015
@@ -15576,6 +15608,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff5caca37e2ec244786caed5adb53dd0, type: 3}
+--- !u!1 &572882724
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 572882725}
+  m_Layer: 0
+  m_Name: eyes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &572882725
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572882724}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 358396015}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &573206036
 PrefabInstance:
   m_ObjectHideFlags: 0

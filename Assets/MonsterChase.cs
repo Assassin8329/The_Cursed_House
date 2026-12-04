@@ -1,212 +1,387 @@
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Events;
 
 [RequireComponent(typeof(NavMeshAgent))]
-[RequireComponent(typeof(Animator))]
-public class EnemyChase : MonoBehaviour
+public class GrannyChaser : MonoBehaviour
 {
+    enum State { Patrol, Chase, Search }
+
     [Header("Target")]
-    [Tooltip("Drag any object here")]
-    public Transform target;
+    [SerializeField] Transform player;
+    [SerializeField] Transform eyes;
 
-    [Header("Movement")]
-    public float speed = 3.5f;
+    [Header("Awareness")]
+    [Tooltip("On = always knows where you are and chases from anywhere. Off = uses sight and hearing.")]
+    [SerializeField] bool alwaysAware = true;
+    [SerializeField] float sightRange = 15f;
+    [SerializeField] float hearRange = 6f;
+    [SerializeField] float fieldOfView = 120f;
+    [SerializeField] float loseSightTime = 4f;
+    [SerializeField] LayerMask obstacleMask = ~0;
 
-    [Header("Detection")]
-    public float chaseRange = 15f;
-    public float killDistance = 1.2f;
+    [Header("Speed")]
+    [SerializeField] float walkSpeed = 2f;
+    [SerializeField] float chaseSpeed = 5f;
+    [Tooltip("Degrees per second. Higher = turns faster.")]
+    [SerializeField] float turnSpeed = 720f;
 
-    [Header("Model")]
-    [Tooltip("The visible model that holds the Animator. Auto-found under this object when left empty.")]
-    public Transform model;
+    [Header("Pathing")]
+    [SerializeField] float repathInterval = 0.2f;
+    [Tooltip("How far ahead to predict the player's movement, in seconds.")]
+    [SerializeField] float predictTime = 0.6f;
+    [SerializeField] float sampleRadius = 5f;
+    [SerializeField] float patrolRadius = 10f;
 
-    [Tooltip("Plants the model's feet on the floor at start so he does not sink into it.")]
-    public bool snapToFloor = true;
+    [Header("Teleport / Catch")]
+    [Tooltip("If the player is farther than this, the ghost teleports closer.")]
+    [SerializeField] float teleportDistance = 100f;
+    [SerializeField] float teleportLandDistance = 15f;
+    [SerializeField] float catchDistance = 1.2f;
 
-    [Tooltip("Fine-tune the feet height in metres. Positive lifts the model.")]
-    public float modelYOffset = 0f;
-
-    [Header("On Catch")]
-    [Tooltip("Drag objects here. Pick a function for each.")]
-    public UnityEvent onCatch;
+    [Header("Debug")]
+    [Tooltip("On = prints path/agent state to the Console once a second.")]
+    [SerializeField] bool debugLog = true;
 
     NavMeshAgent agent;
-    Animator anim;
+    ChaseAndKill killer;
+    NavMeshPath path;
+    State state = State.Patrol;
+    Vector3 lastKnownPos;
+    Vector3 lastPlayerPos;
+    Vector3 playerVel;
+    float lostTimer;
+    float repathTimer;
+    float nextForcedRepath;
+    float nextDebugTime;
     bool caught;
 
-    // Must match the parameter names in Full_Animation.controller (they are case sensitive).
-    static readonly int SpeedHash = Animator.StringToHash("Speed");
-    static readonly int AttackHash = Animator.StringToHash("Attack");
+    void Awake()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        killer = GetComponent<ChaseAndKill>();
+        path = new NavMeshPath();
+
+        if (player == null)
+        {
+            var found = GameObject.FindWithTag("Player");
+            if (found) player = found.transform;
+        }
+        if (eyes == null) eyes = transform;
+    }
 
     void Start()
     {
-        agent = GetComponent<NavMeshAgent>();
-        agent.speed = speed;
+        agent.updateRotation = false;
+        agent.angularSpeed = 1000f;
+        agent.acceleration = 40f;
 
-        anim = FindModelAnimator();
-        if (anim)
-        {
-            // The NavMeshAgent moves this object, so the model must not apply its own
-            // root motion on top of it, otherwise he drifts and sinks into the floor.
-            anim.applyRootMotion = false;
-            anim.updateMode = AnimatorUpdateMode.Normal;
-            anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-        }
+        if (player) lastPlayerPos = player.position;
 
-        if (snapToFloor) SnapModelOnFloor();
-    }
-
-    // The real Animator lives on the model child, not on this object, so look for it there.
-    Animator FindModelAnimator()
-    {
-        if (model)
-        {
-            Animator found = model.GetComponent<Animator>();
-            if (!found) found = model.GetComponentInChildren<Animator>(true);
-            if (found)
-            {
-                model = found.transform;
-                return found;
-            }
-        }
-
-        Animator own = GetComponent<Animator>();
-        if (own && own.runtimeAnimatorController)
-        {
-            model = own.transform;
-            return own;
-        }
-
-        Animator best = null;
-        foreach (Animator candidate in GetComponentsInChildren<Animator>(true))
-        {
-            if (candidate == own) continue;
-            if (candidate.runtimeAnimatorController && candidate.avatar)
-            {
-                best = candidate;
-                break;
-            }
-            if (!best) best = candidate;
-        }
-
-        if (best)
-        {
-            model = best.transform;
-            return best;
-        }
-
-        return own;
-    }
-
-    // Measures the model's rendered bounds and moves it so the lowest point sits on the
-    // navmesh floor. Works regardless of where the FBX pivot happens to be.
-    void SnapModelOnFloor()
-    {
-        if (!model || model == transform) return;
-
-        bool hasBounds = false;
-        float lowest = float.PositiveInfinity;
-        float highest = float.NegativeInfinity;
-
-        foreach (Renderer r in model.GetComponentsInChildren<Renderer>(true))
-        {
-            if (!r.enabled || !r.gameObject.activeInHierarchy) continue;
-            lowest = Mathf.Min(lowest, r.bounds.min.y);
-            highest = Mathf.Max(highest, r.bounds.max.y);
-            hasBounds = true;
-        }
-
-        // Nothing measurable to snap to.
-        if (!hasBounds || highest - lowest < 0.01f) return;
-
-        float scaleY = transform.lossyScale.y;
-        if (Mathf.Approximately(scaleY, 0f)) return;
-
-        // The navmesh surface sits one baseOffset below this transform.
-        float floorY = transform.position.y - agent.baseOffset + modelYOffset;
-
-        Vector3 local = model.localPosition;
-        local.y += (floorY - lowest) / scaleY;
-        model.localPosition = local;
+        if (alwaysAware) SetChase();
+        else PickPatrolPoint();
     }
 
     void Update()
     {
-        bool hasController = anim && anim.runtimeAnimatorController != null;
+        if (caught || player == null) return;
 
-        if (!target)
+        float dist = Vector3.Distance(transform.position, player.position);
+
+        DebugTick(dist);
+
+        // Never stay off the mesh. Without this the ghost can freeze here forever.
+        if (!EnsureOnNavMesh()) return;
+
+        if (dist > teleportDistance)
         {
-            if (hasController) anim.SetFloat(SpeedHash, 0f);
+            TeleportNearPlayer();
+            dist = Vector3.Distance(transform.position, player.position);
+        }
+
+        if (dist <= catchDistance)
+        {
+            Catch();
             return;
         }
 
-        if (caught)
+        UpdatePlayerVelocity();
+        bool canSee = CanSeePlayer();
+
+        if (canSee)
         {
-            if (hasController) anim.SetFloat(SpeedHash, 0f);
+            lastKnownPos = player.position;
+            lostTimer = loseSightTime;
+        }
+
+        if (alwaysAware && state != State.Chase) SetChase();
+
+        switch (state)
+        {
+            case State.Patrol:
+                agent.isStopped = false;
+                agent.speed = walkSpeed;
+                if (canSee) SetChase();
+                else if (!agent.pathPending && agent.remainingDistance < 0.5f) PickPatrolPoint();
+                break;
+
+            case State.Chase:
+                agent.isStopped = false;
+                agent.speed = chaseSpeed;
+
+                if (alwaysAware || canSee)
+                {
+                    repathTimer -= Time.deltaTime;
+                    bool arrivedFar = ArrivedButNotCaught(dist);
+
+                    if (repathTimer <= 0f || (arrivedFar && Time.time >= nextForcedRepath))
+                    {
+                        repathTimer = repathInterval;
+                        nextForcedRepath = Time.time + Mathf.Max(0.1f, repathInterval * 0.5f);
+                        RepathSmart();
+                    }
+                }
+                else
+                {
+                    lostTimer -= Time.deltaTime;
+                    if (lostTimer <= 0f)
+                    {
+                        state = State.Search;
+                        agent.SetDestination(lastKnownPos);
+                    }
+                }
+                break;
+
+            case State.Search:
+                agent.isStopped = false;
+                agent.speed = walkSpeed;
+                if (canSee) SetChase();
+                else if (!agent.pathPending && agent.remainingDistance < 0.5f)
+                {
+                    state = State.Patrol;
+                    PickPatrolPoint();
+                }
+                break;
+        }
+
+        TurnTowardMovement();
+    }
+
+    void SetChase()
+    {
+        state = State.Chase;
+        lostTimer = loseSightTime;
+        repathTimer = 0f;
+    }
+
+    bool CanSeePlayer()
+    {
+        Vector3 aim = player.position + Vector3.up * 1f;
+        Vector3 toPlayer = aim - eyes.position;
+        float dist = toPlayer.magnitude;
+
+        if (dist > sightRange) return false;
+
+        bool inView = Vector3.Angle(eyes.forward, toPlayer) < fieldOfView * 0.5f;
+        bool close = dist <= hearRange;
+        if (!inView && !close) return false;
+
+        if (Physics.Raycast(eyes.position, toPlayer.normalized, out RaycastHit hit, dist,
+                            obstacleMask, QueryTriggerInteraction.Ignore))
+        {
+            return hit.transform == player || hit.transform.IsChildOf(player);
+        }
+
+        return true;
+    }
+
+    // Smooths the player's velocity so prediction does not jitter.
+    void UpdatePlayerVelocity()
+    {
+        float dt = Mathf.Max(Time.deltaTime, 0.0001f);
+        Vector3 raw = (player.position - lastPlayerPos) / dt;
+        raw.y = 0f;
+        playerVel = Vector3.Lerp(playerVel, raw, 10f * dt);
+        lastPlayerPos = player.position;
+    }
+
+    // Tries the predicted position and the real position.
+    // Picks whichever gives the shorter complete route.
+    void RepathSmart()
+    {
+        // A stopped agent ignores its path, so clear that before every repath.
+        agent.isStopped = false;
+
+        if (!EnsureOnNavMesh()) return;
+
+        Vector3 predicted = player.position + playerVel * predictTime;
+
+        bool okPredicted = NavMesh.SamplePosition(predicted, out NavMeshHit hitP, sampleRadius, NavMesh.AllAreas);
+        bool okReal = NavMesh.SamplePosition(player.position, out NavMeshHit hitR, sampleRadius, NavMesh.AllAreas);
+
+        if (!okReal)
+            okReal = NavMesh.SamplePosition(player.position, out hitR, sampleRadius * 4f, NavMesh.AllAreas);
+
+        // The player is nowhere near the mesh: let Unity path straight at them.
+        if (!okReal)
+        {
+            agent.SetDestination(player.position);
             return;
         }
 
-        agent.speed = speed;
+        Vector3 goal = hitR.position;
+        float bestLen = float.MaxValue;
+        bool found = false;
 
-        float dist = Vector3.Distance(transform.position, target.position);
-
-        if (dist <= killDistance)
+        if (okPredicted && TryPath(hitP.position, out float lenP))
         {
-            caught = true;
-            if (agent.isOnNavMesh)
+            goal = hitP.position;
+            bestLen = lenP;
+            found = true;
+        }
+
+        if (TryPath(hitR.position, out float lenR) && lenR < bestLen)
+        {
+            goal = hitR.position;
+            found = true;
+        }
+
+        // No complete route. Use a partial one toward the real player.
+        if (!found)
+        {
+            NavMesh.CalculatePath(agent.nextPosition, hitR.position, NavMesh.AllAreas, path);
+            if (path.corners.Length > 1)
             {
-                agent.isStopped = true;
-                agent.ResetPath();
+                // Walk as close as we are allowed to get, then repath.
+                Vector3 closest = path.corners[path.corners.Length - 1];
+                if (!agent.SetDestination(closest)) agent.SetDestination(hitR.position);
             }
-
-            FaceTarget();
-
-            if (hasController)
-            {
-                anim.SetFloat(SpeedHash, 0f);
-                anim.SetTrigger(AttackHash);
-            }
-
-            onCatch.Invoke();
-            return;
-        }
-
-        if (agent.isOnNavMesh)
-        {
-            agent.isStopped = false;
-
-            if (dist <= chaseRange)
-                agent.SetDestination(target.position);
             else
-                agent.ResetPath();
+            {
+                // Already pressed against the blockage: aim straight at the player.
+                agent.SetDestination(hitR.position);
+            }
+            return;
         }
 
-        // Normalized 0 to 1 so the Animator blend tree (0 = idle, 1 = walk) works.
-        if (hasController)
-            anim.SetFloat(SpeedHash, Mathf.Clamp01(agent.velocity.magnitude / Mathf.Max(speed, 0.01f)));
-    }
+        NavMesh.CalculatePath(agent.nextPosition, goal, NavMesh.AllAreas, path);
 
-    void FaceTarget()
-    {
-        Vector3 dir = target.position - transform.position;
-        dir.y = 0f;
-        if (dir.sqrMagnitude < 0.0001f) return;
-
-        transform.rotation = Quaternion.LookRotation(dir);
-
-        if (agent)
+        if (path.status == NavMeshPathStatus.PathInvalid)
         {
-            agent.velocity = Vector3.zero;
-            agent.updateRotation = false;
+            // Never hand the agent an invalid path. It would go dead and stop moving.
+            agent.SetDestination(goal);
+            return;
+        }
+        agent.SetPath(path);
+    }
+
+    bool TryPath(Vector3 goal, out float length)
+    {
+        length = 0f;
+        if (!NavMesh.CalculatePath(agent.nextPosition, goal, NavMesh.AllAreas, path)) return false;
+        if (path.status != NavMeshPathStatus.PathComplete) return false;
+
+        length = PathLength(path);
+        return true;
+    }
+
+    float PathLength(NavMeshPath p)
+    {
+        float total = 0f;
+        for (int i = 1; i < p.corners.Length; i++)
+            total += Vector3.Distance(p.corners[i - 1], p.corners[i]);
+        return total;
+    }
+
+    // Keeps the agent usable. Warps it back onto the mesh if it ever leaves it,
+    // so one bad frame can never leave the ghost frozen for good.
+    bool EnsureOnNavMesh()
+    {
+        if (agent.isOnNavMesh) return true;
+
+        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 5f, NavMesh.AllAreas) &&
+            agent.Warp(hit.position))
+            return true;
+
+        if (player != null &&
+            NavMesh.SamplePosition(player.position, out hit, 10f, NavMesh.AllAreas) &&
+            agent.Warp(hit.position))
+            return true;
+
+        return false;
+    }
+
+    // True when the agent has used up its path but the player is still out of reach.
+    bool ArrivedButNotCaught(float dist)
+    {
+        if (agent.pathPending || !agent.hasPath) return false;
+        if (dist <= catchDistance) return false;
+
+        return agent.remainingDistance <= Mathf.Max(agent.stoppingDistance, 0.5f);
+    }
+
+    void DebugTick(float dist)
+    {
+        if (!debugLog || Time.unscaledTime < nextDebugTime) return;
+
+        nextDebugTime = Time.unscaledTime + 1f;
+
+        Debug.Log($"[GrannyChaser] state={state} distToPlayer={dist:F2} " +
+                  $"remainingDistance={agent.remainingDistance:F2} " +
+                  $"pathStatus={agent.path.status} hasPath={agent.hasPath} " +
+                  $"isStopped={agent.isStopped} velocity={agent.velocity.magnitude:F2} " +
+                  $"isOnNavMesh={agent.isOnNavMesh}", this);
+    }
+
+    // Faces the next corner on the route. Falls back to facing the player.
+    void TurnTowardMovement()
+    {
+        Vector3 look;
+
+        if (agent.hasPath && agent.steeringTarget != transform.position)
+            look = agent.steeringTarget - transform.position;
+        else if (player)
+            look = player.position - transform.position;
+        else
+            return;
+
+        look.y = 0f;
+        if (look.sqrMagnitude < 0.01f) return;
+
+        Quaternion want = Quaternion.LookRotation(look);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, want, turnSpeed * Time.deltaTime);
+    }
+
+    void TeleportNearPlayer()
+    {
+        Vector3 dir = transform.position - player.position;
+        dir.y = 0f;
+        if (dir.sqrMagnitude < 0.01f) dir = Vector3.forward;
+
+        Vector3 wanted = player.position + dir.normalized * teleportLandDistance;
+
+        if (NavMesh.SamplePosition(wanted, out NavMeshHit hit, 10f, NavMesh.AllAreas))
+        {
+            agent.Warp(hit.position);
+            repathTimer = 0f;
         }
     }
 
-    void OnDrawGizmosSelected()
+    void PickPatrolPoint()
     {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, chaseRange);
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, killDistance);
+        Vector3 random = transform.position + Random.insideUnitSphere * patrolRadius;
+        random.y = transform.position.y;
+
+        if (NavMesh.SamplePosition(random, out NavMeshHit hit, patrolRadius, NavMesh.AllAreas))
+            agent.SetDestination(hit.position);
+    }
+
+    void Catch()
+    {
+        caught = true;
+        agent.isStopped = true;
+        agent.ResetPath();
+
+        if (killer != null) killer.Kill();
+        else enabled = false;
     }
 }
