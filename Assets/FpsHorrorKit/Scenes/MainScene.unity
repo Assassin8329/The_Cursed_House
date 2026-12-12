@@ -801,7 +801,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1024717856014130969, guid: aa3fdb6368c4e774b9432ccbdd8e007f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2139560011}
   m_SourcePrefab: {fileID: 100100000, guid: aa3fdb6368c4e774b9432ccbdd8e007f, type: 3}
 --- !u!1 &16081626
 GameObject:
@@ -967,6 +970,26 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff5caca37e2ec244786caed5adb53dd0, type: 3}
+--- !u!1 &24191388 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4667427306764038647, guid: 3fed01a03a7a8fc44aa7df8654da307d, type: 3}
+  m_PrefabInstance: {fileID: 934636076}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &24191394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 24191388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a815fa1f5c4db59469080d89e849c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsHorrorKit.HorrorInteractionText
+  category: 3
+  lines:
+  - Do you really think this is the key...?
 --- !u!1 &25779436
 GameObject:
   m_ObjectHideFlags: 0
@@ -10648,6 +10671,8 @@ Transform:
   - {fileID: 69307569}
   - {fileID: 713237194}
   - {fileID: 25779437}
+  - {fileID: 902250809}
+  - {fileID: 653829288}
   - {fileID: 1929331955}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -17773,6 +17798,53 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff5caca37e2ec244786caed5adb53dd0, type: 3}
+--- !u!1 &653829287
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 653829288}
+  - component: {fileID: 653829289}
+  m_Layer: 0
+  m_Name: HorrorInteractionText_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &653829288
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653829287}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -22.9311, y: 0, z: -0.4838}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 383797263}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &653829289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 653829287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a815fa1f5c4db59469080d89e849c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsHorrorKit.HorrorInteractionText
+  category: 3
+  lines:
+  - Do you really think this is the key...?
 --- !u!1 &654367672
 GameObject:
   m_ObjectHideFlags: 0
@@ -24085,6 +24157,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff5caca37e2ec244786caed5adb53dd0, type: 3}
+--- !u!1 &898596867 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1024717856014130969, guid: aa3fdb6368c4e774b9432ccbdd8e007f, type: 3}
+  m_PrefabInstance: {fileID: 1784425726}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &899534257
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24147,6 +24224,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6434109478774560824, guid: 749e729dc4729814cbe910d0b6feaabc, type: 3}
   m_PrefabInstance: {fileID: 899534257}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &902250808
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 902250809}
+  - component: {fileID: 902250810}
+  m_Layer: 0
+  m_Name: HorrorInteractionText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &902250809
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 902250808}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7.25419, y: 6.04, z: -15.63082}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 383797263}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &902250810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 902250808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a815fa1f5c4db59469080d89e849c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsHorrorKit.HorrorInteractionText
+  category: 3
+  lines:
+  - Do you really think this is the key...?
 --- !u!1001 &902884153
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24757,7 +24881,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8574700893734300239, guid: 3fed01a03a7a8fc44aa7df8654da307d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1299347805}
+    - targetCorrespondingSourceObject: {fileID: 5169441407426260504, guid: 3fed01a03a7a8fc44aa7df8654da307d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1349448585}
+    - targetCorrespondingSourceObject: {fileID: 4667427306764038647, guid: 3fed01a03a7a8fc44aa7df8654da307d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 24191394}
+    - targetCorrespondingSourceObject: {fileID: 1180577619473572619, guid: 3fed01a03a7a8fc44aa7df8654da307d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1285340679}
   m_SourcePrefab: {fileID: 100100000, guid: 3fed01a03a7a8fc44aa7df8654da307d, type: 3}
 --- !u!4 &934636077 stripped
 Transform:
@@ -33072,6 +33208,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3135595038874673598, guid: aa3fdb6368c4e774b9432ccbdd8e007f, type: 3}
   m_PrefabInstance: {fileID: 1784425726}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1283690805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898596867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a815fa1f5c4db59469080d89e849c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsHorrorKit.HorrorInteractionText
+  category: 3
+  lines:
+  - Do you really think this is the key...?
 --- !u!1001 &1284936763
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33129,6 +33280,26 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff5caca37e2ec244786caed5adb53dd0, type: 3}
+--- !u!1 &1285340673 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1180577619473572619, guid: 3fed01a03a7a8fc44aa7df8654da307d, type: 3}
+  m_PrefabInstance: {fileID: 934636076}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1285340679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1285340673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a815fa1f5c4db59469080d89e849c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsHorrorKit.HorrorInteractionText
+  category: 3
+  lines:
+  - Do you really think this is the key...?
 --- !u!1 &1286787533
 GameObject:
   m_ObjectHideFlags: 0
@@ -33568,6 +33739,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1683189347562383599, guid: ff5caca37e2ec244786caed5adb53dd0, type: 3}
   m_PrefabInstance: {fileID: 34446446}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1299347799 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8574700893734300239, guid: 3fed01a03a7a8fc44aa7df8654da307d, type: 3}
+  m_PrefabInstance: {fileID: 934636076}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1299347805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1299347799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a815fa1f5c4db59469080d89e849c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsHorrorKit.HorrorInteractionText
+  category: 3
+  lines:
+  - Do you really think this is the key...?
 --- !u!4 &1307629147 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1683189347562383599, guid: ff5caca37e2ec244786caed5adb53dd0, type: 3}
@@ -34670,7 +34861,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1024717856014130969, guid: aa3fdb6368c4e774b9432ccbdd8e007f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1644243873}
   m_SourcePrefab: {fileID: 100100000, guid: aa3fdb6368c4e774b9432ccbdd8e007f, type: 3}
 --- !u!4 &1329495255 stripped
 Transform:
@@ -35010,6 +35204,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3950001433868612015, guid: 6932ab04387a1a84f81580a21a31d710, type: 3}
   m_PrefabInstance: {fileID: 1349141995}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1349448579 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5169441407426260504, guid: 3fed01a03a7a8fc44aa7df8654da307d, type: 3}
+  m_PrefabInstance: {fileID: 934636076}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1349448585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1349448579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a815fa1f5c4db59469080d89e849c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsHorrorKit.HorrorInteractionText
+  category: 3
+  lines:
+  - Do you really think this is the key...?
 --- !u!1001 &1349492599
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43031,6 +43245,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1903395591486002568, guid: 65c2fe003ea28de4da89f21ee3b8e4d5, type: 3}
   m_PrefabInstance: {fileID: 1642906232}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1644243869 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1024717856014130969, guid: aa3fdb6368c4e774b9432ccbdd8e007f, type: 3}
+  m_PrefabInstance: {fileID: 1327774684}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1644243873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644243869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a815fa1f5c4db59469080d89e849c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsHorrorKit.HorrorInteractionText
+  category: 3
+  lines:
+  - Do you really think this is the key...?
 --- !u!1001 &1644696563
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46632,7 +46866,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1024717856014130969, guid: aa3fdb6368c4e774b9432ccbdd8e007f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1283690805}
   m_SourcePrefab: {fileID: 100100000, guid: aa3fdb6368c4e774b9432ccbdd8e007f, type: 3}
 --- !u!1001 &1784762968
 PrefabInstance:
@@ -50979,6 +51216,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1929331955}
+  - component: {fileID: 1929331956}
+  - component: {fileID: 1929331957}
   m_Layer: 0
   m_Name: Interior Environments
   m_TagString: Untagged
@@ -51013,6 +51252,36 @@ Transform:
   - {fileID: 1746708085}
   m_Father: {fileID: 383797263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1929331956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929331954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a815fa1f5c4db59469080d89e849c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsHorrorKit.HorrorInteractionText
+  category: 3
+  lines:
+  - Do you really think this is the key...?
+--- !u!114 &1929331957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929331954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a815fa1f5c4db59469080d89e849c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsHorrorKit.HorrorInteractionText
+  category: 3
+  lines:
+  - Do you really think this is the key...?
 --- !u!1001 &1931876597
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -56390,6 +56659,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2164969769119665264, guid: d23dde54dd5d4e849b1062750af05679, type: 3}
   m_PrefabInstance: {fileID: 2138336389}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2139560007 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1024717856014130969, guid: aa3fdb6368c4e774b9432ccbdd8e007f, type: 3}
+  m_PrefabInstance: {fileID: 15616402}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2139560011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2139560007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86a815fa1f5c4db59469080d89e849c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FpsHorrorKit.HorrorInteractionText
+  category: 3
+  lines:
+  - Do you really think this is the key...?
 --- !u!1001 &2141849444
 PrefabInstance:
   m_ObjectHideFlags: 0

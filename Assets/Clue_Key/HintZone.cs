@@ -19,10 +19,17 @@ public class HintZone : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (used || !other.CompareTag("Player")) return;
+        if (!other.CompareTag("Player")) return;
         if (hints == null)
         {
             Debug.LogWarning($"{name}: no HintManager in scene", this);
+            return;
+        }
+
+        if (used)
+        {
+            // Redisplay the hint on every visit without counting it as a new clue.
+            hints.Show(message);
             return;
         }
 

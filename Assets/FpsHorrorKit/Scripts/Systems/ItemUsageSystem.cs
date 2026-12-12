@@ -202,13 +202,29 @@ namespace FpsHorrorKit
         }
         public void UseCamera()
         {
-            if (photoCaptureSystem == null) { Debug.LogError("Camera Object not found!"); return; }
-            if (PhotoCaptureSystem.Instance == null) { Debug.LogError("PhotoCaptureSystem script not found!"); return; }
+            // Ignore the use input unless the player owns and has selected the camera.
+            // This also prevents a false "script not found" error when pressing T
+            // before picking up or selecting the camera.
+            if (itemCamera == null || !itemCamera.hasItem || !itemCamera.canUseItem || !itemCamera.isEnergyEnough)
+                return;
 
-            if (itemCamera.hasItem && itemCamera.canUseItem && itemCamera.isEnergyEnough)
+            if (photoCaptureSystem == null)
             {
-                PhotoCaptureSystem.Instance.CapturePhoto();
+                Debug.LogError("Camera Object not assigned on ItemUsageSystem.", this);
+                return;
             }
+
+            PhotoCaptureSystem captureSystem = photoCaptureSystem.GetComponent<PhotoCaptureSystem>();
+            if (captureSystem == null)
+                captureSystem = photoCaptureSystem.GetComponentInChildren<PhotoCaptureSystem>(true);
+
+            if (captureSystem == null)
+            {
+                Debug.LogError("No PhotoCaptureSystem component found on the assigned camera object or its children.", photoCaptureSystem);
+                return;
+            }
+
+            captureSystem.CapturePhoto();
         }
     }
 }

@@ -15,6 +15,7 @@ namespace FpsHorrorKit
         public GameObject higlightObject;
         public TextMeshProUGUI interactTextUI;
         public Image interactImageUI;
+        [SerializeField] private TMP_FontAsset horrorMessageFont;
 
         public bool showHiglight;
 
@@ -30,11 +31,13 @@ namespace FpsHorrorKit
             if (Instance != null && Instance != this)
             {
                 Destroy(this);
+                return;
             }
-            else
-            {
-                Instance = this;
-            }
+            Instance = this;
+
+            HorrorTextHUD horrorHud = GetComponent<HorrorTextHUD>();
+            if (horrorHud == null) horrorHud = gameObject.AddComponent<HorrorTextHUD>();
+            horrorHud.SetFont(horrorMessageFont);
         }
         private void Start()
         {
@@ -55,6 +58,10 @@ namespace FpsHorrorKit
             {
                 if (Input.GetMouseButton(0) && canDragDoor)
                 {
+                    if (Input.GetMouseButtonDown(0) && currentInteractable is Component interactableComponent)
+                    {
+                        interactableComponent.GetComponentInParent<HorrorInteractionText>()?.ShowLine();
+                    }
                     higlightObject.SetActive(false); // Highlight'i kaldırın
                     currentInteractable.HoldInteract();
                     sendRaycast = false;
@@ -103,6 +110,8 @@ namespace FpsHorrorKit
                     // Rayden etkilenen nesne ile etkileşime girmek istediğinizde E tusuna basın
                     if (_input.interact && higlightObject.activeSelf)
                     {
+                        HorrorInteractionText horrorText = hit.collider.GetComponentInParent<HorrorInteractionText>();
+                        horrorText?.ShowLine();
                         currentInteractable.Interact(); // Interact metodu çağırın
                         UnHighlight();
                         _input.interact = false;
