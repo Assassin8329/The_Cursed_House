@@ -7,11 +7,14 @@ public class ChaseAndKill : MonoBehaviour
     public DeathVideo deathVideo;
 
     NavMeshAgent agent;
+    MonsterAnimator monsterAnimator;
     bool dead;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        monsterAnimator = GetComponent<MonsterAnimator>();
+        if (monsterAnimator == null) monsterAnimator = GetComponentInChildren<MonsterAnimator>(true);
 
         if (deathVideo == null)
             deathVideo = FindFirstObjectByType<DeathVideo>();
@@ -34,6 +37,31 @@ public class ChaseAndKill : MonoBehaviour
 
         GameFlow.SilenceAll();
 
+        float attackDuration = monsterAnimator != null ? monsterAnimator.PlayAttack() : 0f;
+        if (attackDuration <= 0f)
+        {
+            PlayDeath();
+            return;
+        }
+
+        StartCoroutine(PlayDeathAfterAttack(attackDuration));
+    }
+
+    System.Collections.IEnumerator PlayDeathAfterAttack(float duration)
+    {
+        float elapsed = 0f;
+        while (elapsed < duration && monsterAnimator != null && !monsterAnimator.IsAttackFinished())
+        {
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        if (monsterAnimator != null) monsterAnimator.FinishAttack();
+        PlayDeath();
+    }
+
+    void PlayDeath()
+    {
         if (deathVideo != null) deathVideo.Play();
+        else Debug.LogError("ChaseAndKill: no DeathVideo was found or assigned.", this);
     }
 }

@@ -55,6 +55,19 @@ public class GrannyChaser : MonoBehaviour
     float nextDebugTime;
     bool caught;
 
+    /// <summary>Current horizontal movement speed, exposed for animation drivers.</summary>
+    public float MovementSpeed => agent != null && agent.isOnNavMesh
+        ? HorizontalSpeed(agent.velocity)
+        : 0f;
+    public float WalkSpeed => walkSpeed;
+    public float ChaseSpeed => chaseSpeed;
+
+    static float HorizontalSpeed(Vector3 velocity)
+    {
+        velocity.y = 0f;
+        return velocity.magnitude;
+    }
+
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
