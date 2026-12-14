@@ -6161,7 +6161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HintZone
   hints: {fileID: 1848988852}
-  message: I am up all alone in the last room far from the entry of my zone
+  message: "Go to the last room upstairs. Look up\u2014the key is alone."
 --- !u!65 &211799382
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -40037,7 +40037,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HintZone
   hints: {fileID: 1848988852}
-  message: I am not a food at the diner above the cabinets
+  message: "At the diner, look above the cabinets. I\u2019m not on the menu."
 --- !u!65 &1510563722
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -47770,7 +47770,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HintZone
   hints: {fileID: 1848988852}
-  message: Look for me in the room on the left, if you CAN!
+  message: "Take the room to your left. I\u2019m waiting inside."
 --- !u!65 &1804497740
 BoxCollider:
   m_ObjectHideFlags: 0
