@@ -5,6 +5,7 @@ public class MainMenu : MonoBehaviour
 {
     public void PlayGame()
     {
+        GameFlow.StartNewGame();
         SceneManager.LoadScene("MainScene");
     }
 

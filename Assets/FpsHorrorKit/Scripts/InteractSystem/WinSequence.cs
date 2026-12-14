@@ -33,6 +33,7 @@ public class WinSequence : MonoBehaviour
             while (winVideo.isPlaying) yield return null;
         }
 
-        SceneManager.LoadScene(menuSceneIndex);
+        if (!GameFlow.AdvanceLevel())
+            SceneManager.LoadScene(menuSceneIndex);
     }
 }
