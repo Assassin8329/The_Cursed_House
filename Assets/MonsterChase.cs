@@ -21,7 +21,10 @@ public class GrannyChaser : MonoBehaviour
 
     [Header("Speed")]
     [SerializeField] float walkSpeed = 2f;
-    [SerializeField] float chaseSpeed = 5f;
+    [Tooltip("Chase speed when only one ghost is active (level 1).")]
+    [SerializeField] float levelOneChaseSpeed = 2.5f;
+    [Tooltip("Chase speed when more than one ghost is active (level 2 and later).")]
+    [SerializeField] float levelTwoPlusChaseSpeed = 3f;
     [Tooltip("Degrees per second. Higher = turns faster.")]
     [SerializeField] float turnSpeed = 720f;
 
@@ -58,6 +61,7 @@ public class GrannyChaser : MonoBehaviour
     float nextForcedRepath;
     float nextDebugTime;
     bool caught;
+    float chaseSpeed;
 
     /// <summary>Current horizontal movement speed, exposed for animation drivers.</summary>
     public float MovementSpeed => agent != null && agent.isOnNavMesh
@@ -94,8 +98,23 @@ public class GrannyChaser : MonoBehaviour
 
         if (player) lastPlayerPos = player.position;
 
+        // GameFlow enables the ghosts for the current level in Start. Wait one
+        // frame so the active ghost count reflects that level before choosing speed.
+        StartCoroutine(SetLevelChaseSpeed());
+
         if (alwaysAware) SetChase();
         else PickPatrolPoint();
+    }
+
+    System.Collections.IEnumerator SetLevelChaseSpeed()
+    {
+        yield return null;
+
+        int activeGhosts = 0;
+        foreach (GrannyChaser ghost in FindObjectsByType<GrannyChaser>(FindObjectsSortMode.None))
+            if (ghost.isActiveAndEnabled) activeGhosts++;
+
+        chaseSpeed = activeGhosts > 1 ? levelTwoPlusChaseSpeed : levelOneChaseSpeed;
     }
 
     void Update()

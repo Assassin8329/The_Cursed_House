@@ -1452,7 +1452,6 @@ GameObject:
   - component: {fileID: 2056513761}
   - component: {fileID: 2056513765}
   - component: {fileID: 2056513764}
-  - component: {fileID: 2056513766}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1685,18 +1684,6 @@ MonoBehaviour:
       data1: 0
       data2: 0
   defaultFrameSettings: 0
---- !u!114 &2056513766
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2056513760}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 109cdbfe173c97442a2afcb525953046, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetVSync
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
