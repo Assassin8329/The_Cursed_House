@@ -9543,7 +9543,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GrannyMonsterAI
   player: {fileID: 658617851}
   eyes: {fileID: 572882725}
-  alwaysAware: 1
+  alwaysAware: 0
   sightRange: 15
   hearRange: 6
   fieldOfView: 120
@@ -9558,6 +9558,12 @@ MonoBehaviour:
   predictTime: 0.6
   sampleRadius: 5
   patrolRadius: 10
+  patrolPoints:
+  - {x: -1.45, y: 4.09, z: -13.85}
+  - {x: -4.45, y: 4.09, z: -10.85}
+  - {x: -7.45, y: 4.09, z: -13.85}
+  - {x: -4.45, y: 4.09, z: -16.85}
+  loopPatrol: 1
   teleportDistance: 100
   teleportLandDistance: 15
   catchDistance: 1.2

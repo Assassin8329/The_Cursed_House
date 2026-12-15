@@ -12,7 +12,7 @@ public class GrannyChaser : MonoBehaviour
 
     [Header("Awareness")]
     [Tooltip("On = always knows where you are and chases from anywhere. Off = uses sight and hearing.")]
-    [SerializeField] bool alwaysAware = true;
+    [SerializeField] bool alwaysAware = false;
     [SerializeField] float sightRange = 15f;
     [SerializeField] float hearRange = 6f;
     [SerializeField] float fieldOfView = 120f;
@@ -31,6 +31,10 @@ public class GrannyChaser : MonoBehaviour
     [SerializeField] float predictTime = 0.6f;
     [SerializeField] float sampleRadius = 5f;
     [SerializeField] float patrolRadius = 10f;
+    [Tooltip("World-space patrol points, in the order the ghost should visit them.")]
+    [SerializeField] Vector3[] patrolPoints;
+    [SerializeField] bool loopPatrol = true;
+    int patrolPointIndex;
 
     [Header("Teleport / Catch")]
     [Tooltip("If the player is farther than this, the ghost teleports closer.")]
@@ -195,7 +199,8 @@ public class GrannyChaser : MonoBehaviour
         if (dist > sightRange) return false;
 
         bool inView = Vector3.Angle(eyes.forward, toPlayer) < fieldOfView * 0.5f;
-        bool close = dist <= hearRange;
+        var controller = player.GetComponent<FpsHorrorKit.FpsController>();
+        bool close = dist <= hearRange && (controller == null || !controller.IsCrouching);
         if (!inView && !close) return false;
 
         if (Physics.Raycast(eyes.position, toPlayer.normalized, out RaycastHit hit, dist,
@@ -381,6 +386,24 @@ public class GrannyChaser : MonoBehaviour
 
     void PickPatrolPoint()
     {
+        if (patrolPoints != null && patrolPoints.Length > 0)
+        {
+            for (int attempt = 0; attempt < patrolPoints.Length; attempt++)
+            {
+                int index = patrolPointIndex;
+                patrolPointIndex = loopPatrol
+                    ? (patrolPointIndex + 1) % patrolPoints.Length
+                    : Mathf.Min(patrolPointIndex + 1, patrolPoints.Length - 1);
+
+                Vector3 point = patrolPoints[index];
+                if (NavMesh.SamplePosition(point, out NavMeshHit patrolHit, sampleRadius, NavMesh.AllAreas))
+                {
+                    agent.SetDestination(patrolHit.position);
+                    return;
+                }
+            }
+        }
+
         Vector3 random = transform.position + Random.insideUnitSphere * patrolRadius;
         random.y = transform.position.y;
 

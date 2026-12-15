@@ -3,6 +3,8 @@ namespace FpsHorrorKit
     using UnityEngine;
     using UnityEngine.InputSystem;
     using Unity.Cinemachine;
+    using TMPro;
+    using UnityEngine.UI;
 
     [RequireComponent(typeof(CharacterController))]
     public class FpsController : MonoBehaviour
@@ -13,6 +15,12 @@ namespace FpsHorrorKit
         public float rotationSpeed = 1.0f;
         public float accelerationRate = 10.0f;
         public float decelerationRate = 10f;
+
+        [Header("Crouch")]
+        public float crouchSpeed = 2f;
+        public float crouchHeight = 1.1f;
+        public float crouchCameraDrop = 0.55f;
+        public bool IsCrouching { get; private set; }
 
         [Header("Jump Settings")]
         public float jumpHeight = 2f;
@@ -49,12 +57,20 @@ namespace FpsHorrorKit
         private bool isGrounded;
         private float jumpCooldownTimer;
         private float cameraPitch;
+        private float standingHeight;
+        private Vector3 standingCenter;
+        private Vector3 standingCameraPosition;
+        private TextMeshProUGUI crouchIndicator;
 
         private void Awake()
         {
             characterController = GetComponent<CharacterController>();
             var playerInput = GetComponent<PlayerInput>();
             _input = GetComponent<FpsAssetsInputs>();
+            standingHeight = characterController.height;
+            standingCenter = characterController.center;
+            if (virtualCamera != null) standingCameraPosition = virtualCamera.transform.localPosition;
+            CreateCrouchIndicator();
         }
 
         private void Start()
@@ -67,6 +83,9 @@ namespace FpsHorrorKit
 
         private void Update()
         {
+            if (Keyboard.current != null && Keyboard.current.cKey.wasPressedThisFrame)
+                SetCrouching(!IsCrouching);
+
             HandleMovement();
             HandleGravity();
             HandleJumping();
@@ -93,7 +112,7 @@ namespace FpsHorrorKit
             Vector2 input = _input.move;
             Vector3 moveDirection = transform.right * input.x + transform.forward * input.y;
 
-            float targetSpeed = _input.sprint ? sprintSpeed : walkSpeed;
+            float targetSpeed = IsCrouching ? crouchSpeed : (_input.sprint ? sprintSpeed : walkSpeed);
 
             if (moveDirection != Vector3.zero)
             {
@@ -107,6 +126,41 @@ namespace FpsHorrorKit
             }
 
             characterController.Move(new Vector3(velocity.x, 0, velocity.z) * Time.deltaTime);
+        }
+
+        private void SetCrouching(bool crouching)
+        {
+            IsCrouching = crouching;
+            float height = crouching ? Mathf.Min(crouchHeight, standingHeight) : standingHeight;
+            characterController.height = height;
+            characterController.center = crouching
+                ? standingCenter - Vector3.up * ((standingHeight - height) * 0.5f)
+                : standingCenter;
+            if (virtualCamera != null)
+                virtualCamera.transform.localPosition = standingCameraPosition + (crouching ? Vector3.down * crouchCameraDrop : Vector3.zero);
+            if (crouchIndicator != null) crouchIndicator.gameObject.SetActive(crouching);
+        }
+
+        private void CreateCrouchIndicator()
+        {
+            GameObject canvasObject = new GameObject("CrouchIndicatorCanvas");
+            Canvas canvas = canvasObject.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 150;
+            canvasObject.AddComponent<CanvasScaler>();
+            GameObject textObject = new GameObject("CrouchIndicator");
+            textObject.transform.SetParent(canvas.transform, false);
+            crouchIndicator = textObject.AddComponent<TextMeshProUGUI>();
+            crouchIndicator.text = "CROUCHED  [C]";
+            crouchIndicator.fontSize = 22;
+            crouchIndicator.color = new Color(0.85f, 0.8f, 0.8f);
+            crouchIndicator.alignment = TextAlignmentOptions.BottomRight;
+            RectTransform rect = crouchIndicator.rectTransform;
+            rect.anchorMin = new Vector2(0.72f, 0.03f);
+            rect.anchorMax = new Vector2(0.97f, 0.11f);
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            textObject.SetActive(false);
         }
 
         private void HandleRotation()
