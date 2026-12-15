@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
 using System.Collections.Generic;
 
 [RequireComponent(typeof(AudioSource))]
@@ -8,8 +9,13 @@ public class GameFlow : MonoBehaviour
     public static GameFlow Instance;
     public AudioClip bgmClip;
 
-    const int TotalLevels = 4;
+    public const int TotalLevels = 4;
     static int currentLevel = 1;
+
+    [Header("Level Intro Videos")]
+    [SerializeField] VideoClip[] levelVideos = new VideoClip[TotalLevels];
+
+    public static int CurrentLevel => currentLevel;
 
     AudioSource bgm;
 
@@ -26,13 +32,17 @@ public class GameFlow : MonoBehaviour
 
     void Start()
     {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
         SetGhostsForCurrentLevel();
+        PlayCurrentLevelVideo();
     }
 
     /// <summary>Starts a new run from level one.</summary>
     public static void StartNewGame()
     {
         currentLevel = 1;
+        Time.timeScale = 1f;
     }
 
     /// <summary>
@@ -45,6 +55,43 @@ public class GameFlow : MonoBehaviour
         currentLevel++;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         return true;
+    }
+
+    void PlayCurrentLevelVideo()
+    {
+        WinSequence winSequence = FindFirstObjectByType<WinSequence>();
+        VideoPlayer player = winSequence != null ? winSequence.winVideo : null;
+
+        if (player == null)
+        {
+            Debug.LogWarning("GameFlow: no VideoPlayer is assigned to WinSequence; starting gameplay without the level intro.", this);
+            return;
+        }
+
+        if (levelVideos == null || levelVideos.Length < TotalLevels || levelVideos[currentLevel - 1] == null)
+        {
+            Debug.LogWarning($"GameFlow: assign the Level 1–{TotalLevels} VideoClips in the GameFlow Inspector; starting gameplay without the intro.", this);
+            return;
+        }
+
+        player.Stop();
+        player.enabled = true;
+        player.clip = levelVideos[currentLevel - 1];
+        player.isLooping = false;
+        player.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
+        player.loopPointReached -= OnLevelVideoFinished;
+        player.loopPointReached += OnLevelVideoFinished;
+
+        Time.timeScale = 0f;
+        player.Play();
+    }
+
+    void OnLevelVideoFinished(VideoPlayer player)
+    {
+        player.loopPointReached -= OnLevelVideoFinished;
+        player.Stop();
+        player.enabled = false;
+        Time.timeScale = 1f;
     }
 
     void SetGhostsForCurrentLevel()
