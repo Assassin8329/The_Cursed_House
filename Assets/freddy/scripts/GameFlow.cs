@@ -36,6 +36,16 @@ public class GameFlow : MonoBehaviour
         Cursor.visible = false;
         SetGhostsForCurrentLevel();
         ConfigureLevelClueFrames();
+        StartCoroutine(PlayLevelVideoAfterOpeningCutscene());
+    }
+
+    System.Collections.IEnumerator PlayLevelVideoAfterOpeningCutscene()
+    {
+        // Let OpeningCutscene.Start run before deciding whether the opening clip is active.
+        yield return null;
+        while (OpeningCutscene.IsPlayingCutscene)
+            yield return null;
+
         PlayCurrentLevelVideo();
     }
 

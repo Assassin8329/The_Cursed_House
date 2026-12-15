@@ -8,6 +8,7 @@ public class OpeningCutscene : MonoBehaviour
     [SerializeField] private VideoPlayer videoPlayer;
 
     private static bool hasPlayedThisRun;
+    public static bool IsPlayingCutscene { get; private set; }
     private bool isPlaying;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -29,6 +30,7 @@ public class OpeningCutscene : MonoBehaviour
         videoPlayer.playOnAwake = false;
         videoPlayer.isLooping = false;
         videoPlayer.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
+        videoPlayer.audioOutputMode = VideoAudioOutputMode.Direct;
         videoPlayer.errorReceived += OnVideoError;
         videoPlayer.prepareCompleted += OnVideoPrepared;
         videoPlayer.loopPointReached += OnVideoFinished;
@@ -51,6 +53,7 @@ public class OpeningCutscene : MonoBehaviour
 
         hasPlayedThisRun = true;
         isPlaying = true;
+        IsPlayingCutscene = true;
         Time.timeScale = 0f;
         Debug.Log($"OpeningCutscene: preparing '{videoPlayer.clip.name}' ({videoPlayer.clip.length:F1}s).", this);
         videoPlayer.Prepare();
@@ -60,6 +63,12 @@ public class OpeningCutscene : MonoBehaviour
     {
         if (!isPlaying) return;
         Debug.Log($"OpeningCutscene: prepared; starting playback. isPrepared={source.isPrepared}, frame={source.frameCount}.", this);
+        for (ushort track = 0; track < source.audioTrackCount; track++)
+        {
+            source.EnableAudioTrack(track, true);
+            source.SetDirectAudioMute(track, false);
+            source.SetDirectAudioVolume(track, 1f);
+        }
         source.Play();
     }
 
@@ -108,6 +117,7 @@ public class OpeningCutscene : MonoBehaviour
     {
         if (!isPlaying) return;
         isPlaying = false;
+        IsPlayingCutscene = false;
         Time.timeScale = 1f;
     }
 
@@ -120,6 +130,7 @@ public class OpeningCutscene : MonoBehaviour
             videoPlayer.loopPointReached -= OnVideoFinished;
         }
         if (isPlaying) Time.timeScale = 1f;
+        if (isPlaying) IsPlayingCutscene = false;
     }
 
     public static void ResetForNewRun()
