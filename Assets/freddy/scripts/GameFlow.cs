@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(AudioSource))]
 public class GameFlow : MonoBehaviour
@@ -18,6 +21,7 @@ public class GameFlow : MonoBehaviour
     public static int CurrentLevel => currentLevel;
 
     AudioSource bgm;
+    GameObject levelMenu;
 
     void Awake()
     {
@@ -28,6 +32,113 @@ public class GameFlow : MonoBehaviour
         bgm.spatialBlend = 0f;
         bgm.volume = 0.4f;
         bgm.Play();
+        CreateLevelMenu();
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Z))
+        {
+            bool open = !levelMenu.activeSelf;
+            levelMenu.SetActive(open);
+            Time.timeScale = open ? 0f : 1f;
+            Cursor.visible = open;
+            Cursor.lockState = open ? CursorLockMode.None : CursorLockMode.Locked;
+        }
+    }
+
+    void CreateLevelMenu()
+    {
+        GameObject canvasObject = new GameObject("ZLevelSelectCanvas");
+        Canvas canvas = canvasObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 250;
+        canvasObject.AddComponent<CanvasScaler>();
+        canvasObject.AddComponent<GraphicRaycaster>();
+
+        if (FindFirstObjectByType<EventSystem>() == null)
+        {
+            GameObject eventSystem = new GameObject("LevelMenuEventSystem");
+            eventSystem.AddComponent<EventSystem>();
+            eventSystem.AddComponent<StandaloneInputModule>();
+        }
+
+        levelMenu = new GameObject("LevelSelectPanel");
+        levelMenu.transform.SetParent(canvas.transform, false);
+        Image panel = levelMenu.AddComponent<Image>();
+        panel.color = new Color(0.025f, 0.015f, 0.02f, 0.94f);
+        RectTransform panelRect = levelMenu.GetComponent<RectTransform>();
+        panelRect.anchorMin = new Vector2(0.5f, 0.5f);
+        panelRect.anchorMax = new Vector2(0.5f, 0.5f);
+        panelRect.sizeDelta = new Vector2(440f, 540f);
+        panelRect.anchoredPosition = Vector2.zero;
+
+        AddMenuLabel(levelMenu.transform, "SELECT A LEVEL", 34, new Vector2(0f, 205f), new Vector2(400f, 55f));
+        for (int i = 1; i <= TotalLevels; i++)
+        {
+            int selectedLevel = i;
+            AddMenuButton(levelMenu.transform, $"LEVEL {i}", new Vector2(0f, 125f - (i - 1) * 75f), () => StartLevel(selectedLevel));
+        }
+        AddMenuButton(levelMenu.transform, "END GAME", new Vector2(0f, -205f), EndGame);
+        levelMenu.SetActive(false);
+    }
+
+    void AddMenuLabel(Transform parent, string text, float size, Vector2 position, Vector2 dimensions)
+    {
+        GameObject obj = new GameObject("MenuTitle");
+        obj.transform.SetParent(parent, false);
+        TextMeshProUGUI label = obj.AddComponent<TextMeshProUGUI>();
+        label.text = text;
+        label.fontSize = size;
+        label.alignment = TextAlignmentOptions.Center;
+        label.color = new Color(0.9f, 0.82f, 0.8f);
+        RectTransform rect = label.rectTransform;
+        rect.sizeDelta = dimensions;
+        rect.anchoredPosition = position;
+    }
+
+    void AddMenuButton(Transform parent, string text, Vector2 position, UnityEngine.Events.UnityAction action)
+    {
+        GameObject obj = new GameObject(text);
+        obj.transform.SetParent(parent, false);
+        Image image = obj.AddComponent<Image>();
+        image.color = new Color(0.22f, 0.035f, 0.045f, 1f);
+        Button button = obj.AddComponent<Button>();
+        button.targetGraphic = image;
+        button.onClick.AddListener(action);
+        RectTransform rect = obj.GetComponent<RectTransform>();
+        rect.sizeDelta = new Vector2(300f, 54f);
+        rect.anchoredPosition = position;
+
+        GameObject labelObject = new GameObject("Label");
+        labelObject.transform.SetParent(obj.transform, false);
+        TextMeshProUGUI label = labelObject.AddComponent<TextMeshProUGUI>();
+        label.text = text;
+        label.fontSize = 24;
+        label.alignment = TextAlignmentOptions.Center;
+        label.color = Color.white;
+        RectTransform labelRect = label.rectTransform;
+        labelRect.anchorMin = Vector2.zero;
+        labelRect.anchorMax = Vector2.one;
+        labelRect.offsetMin = Vector2.zero;
+        labelRect.offsetMax = Vector2.zero;
+    }
+
+    void StartLevel(int level)
+    {
+        currentLevel = Mathf.Clamp(level, 1, TotalLevels);
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    void EndGame()
+    {
+        Time.timeScale = 1f;
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 
     void Start()
