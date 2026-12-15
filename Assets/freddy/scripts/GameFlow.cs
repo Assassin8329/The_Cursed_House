@@ -43,6 +43,7 @@ public class GameFlow : MonoBehaviour
     {
         currentLevel = 1;
         Time.timeScale = 1f;
+        OpeningCutscene.ResetForNewRun();
     }
 
     /// <summary>
