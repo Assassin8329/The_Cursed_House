@@ -17,6 +17,9 @@ public class KeyZone : MonoBehaviour
         if (keyVisual == null)
             keyVisual = FindStartZoneKey();
 
+        if (keyVisual != null)
+            TintKeyGold();
+
         SetKeyVisible(!requireHints || (hints != null && hints.AllHintsFound));
         if (keyVisual == null)
             Debug.LogWarning("KeyZone: assign the key child from StartZone to Key Visual, or name the child 'Key'.", this);
@@ -79,5 +82,23 @@ public class KeyZone : MonoBehaviour
         }
 
         return null;
+    }
+
+    void TintKeyGold()
+    {
+        Color gold = new Color(1f, 0.72f, 0.12f);
+        MaterialPropertyBlock properties = new MaterialPropertyBlock();
+        foreach (Renderer keyRenderer in keyVisual.GetComponentsInChildren<Renderer>(true))
+        {
+            if (keyRenderer == null) continue;
+
+            properties.Clear();
+            Material material = keyRenderer.sharedMaterial;
+            if (material != null && material.HasProperty("_BaseColor"))
+                properties.SetColor("_BaseColor", gold);
+            if (material != null && material.HasProperty("_Color"))
+                properties.SetColor("_Color", gold);
+            keyRenderer.SetPropertyBlock(properties);
+        }
     }
 }
