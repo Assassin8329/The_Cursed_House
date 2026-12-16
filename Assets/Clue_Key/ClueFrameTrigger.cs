@@ -21,6 +21,39 @@ public class ClueFrameTrigger : MonoBehaviour
         SphereCollider trigger = GetComponent<SphereCollider>();
         trigger.isTrigger = true;
         trigger.radius = 1.25f;
+        TintPlaneChildrenBrown();
+    }
+
+    void TintPlaneChildrenBrown()
+    {
+        Color brown = new Color(0.45f, 0.28f, 0.14f);
+        Renderer[] childRenderers = GetComponentsInChildren<Renderer>(true);
+        MaterialPropertyBlock properties = new MaterialPropertyBlock();
+
+        foreach (Renderer childRenderer in childRenderers)
+        {
+            if (childRenderer == null || !childRenderer.gameObject.name.StartsWith("Plane", System.StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            properties.Clear();
+            bool hasColorProperty = false;
+            foreach (Material material in childRenderer.sharedMaterials)
+            {
+                if (material == null) continue;
+                if (material.HasProperty("_BaseColor"))
+                {
+                    properties.SetColor("_BaseColor", brown);
+                    hasColorProperty = true;
+                }
+                if (material.HasProperty("_Color"))
+                {
+                    properties.SetColor("_Color", brown);
+                    hasColorProperty = true;
+                }
+            }
+
+            if (hasColorProperty) childRenderer.SetPropertyBlock(properties);
+        }
     }
 
     public static void BeginLevel(int newLevel)
