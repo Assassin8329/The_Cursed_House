@@ -10,6 +10,7 @@ public class KeyZone : MonoBehaviour
     bool taken;
     bool keyVisible;
     HintManager hints;
+    Vector3 keyVisualOffset;
 
     void Awake()
     {
@@ -18,7 +19,10 @@ public class KeyZone : MonoBehaviour
             keyVisual = FindStartZoneKey();
 
         if (keyVisual != null)
+        {
+            keyVisualOffset = keyVisual.transform.position - transform.position;
             TintKeyGold();
+        }
 
         SetKeyVisible(!requireHints || (hints != null && hints.AllHintsFound));
         if (keyVisual == null)
@@ -64,6 +68,13 @@ public class KeyZone : MonoBehaviour
         keyVisible = visible;
         if (keyVisual != null && keyVisual.activeSelf != visible)
             keyVisual.SetActive(visible);
+    }
+
+    public void SetKeyLocation(Vector3 worldPosition)
+    {
+        transform.position = worldPosition;
+        if (keyVisual != null)
+            keyVisual.transform.position = worldPosition + keyVisualOffset;
     }
 
     GameObject FindStartZoneKey()

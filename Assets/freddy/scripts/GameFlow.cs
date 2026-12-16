@@ -172,10 +172,10 @@ public class GameFlow : MonoBehaviour
 
     void ConfigureKeyLocation()
     {
-        GameObject key = GameObject.Find("Key");
+        KeyZone key = FindFirstObjectByType<KeyZone>();
         if (key == null)
         {
-            Debug.LogWarning("GameFlow: Key object was not found; keeping its scene position.", this);
+            Debug.LogWarning("GameFlow: KeyZone was not found; keeping its scene position.", this);
             return;
         }
 
@@ -187,7 +187,7 @@ public class GameFlow : MonoBehaviour
             new Vector3(-16.519f, 1.4f, -7.632f) // Room 4
         };
 
-        key.transform.position = positions[Mathf.Clamp(currentLevel, 1, TotalLevels) - 1];
+        key.SetKeyLocation(positions[Mathf.Clamp(currentLevel, 1, TotalLevels) - 1]);
     }
 
     System.Collections.IEnumerator PlayLevelVideoAfterOpeningCutscene()

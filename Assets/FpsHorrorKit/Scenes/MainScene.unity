@@ -24,7 +24,7 @@ RenderSettings:
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 4
+  m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 0}
   m_HaloStrength: 0.5
@@ -4935,6 +4935,8 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  stillPlayerAttackDelay: 5
+  stillPlayerMovementTolerance: 0.15
   walkSpeed: 2
   levelOneChaseSpeed: 2.5
   levelTwoPlusChaseSpeed: 3
@@ -5852,6 +5854,8 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  stillPlayerAttackDelay: 5
+  stillPlayerMovementTolerance: 0.15
   walkSpeed: 2
   levelOneChaseSpeed: 2.5
   levelTwoPlusChaseSpeed: 3
@@ -6979,6 +6983,7 @@ MonoBehaviour:
   - {fileID: 32900000, guid: 8d537e8427f71524e90baa067dbd3974, type: 3}
   - {fileID: 32900000, guid: 8f9f0c4f79b19044e94d8bd529602abf, type: 3}
   - {fileID: 32900000, guid: 096c2bdd587b433429d4b990b629c2f9, type: 3}
+  basementTriggerSize: {x: 24, y: 4, z: 24}
 --- !u!82 &154025771
 AudioSource:
   m_ObjectHideFlags: 0
@@ -13503,6 +13508,8 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  stillPlayerAttackDelay: 5
+  stillPlayerMovementTolerance: 0.15
   walkSpeed: 2
   levelOneChaseSpeed: 2.5
   levelTwoPlusChaseSpeed: 3
@@ -15080,7 +15087,8 @@ Transform:
   m_LocalPosition: {x: -9.444, y: 1.39299, z: -21.3539}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1249302305}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &391902785
@@ -29453,7 +29461,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aef47ca0981da44068b1186c538d5d79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeyZone
-  keyVisual: {fileID: 0}
+  keyVisual: {fileID: 1249302304}
   requireHints: 1
   gateMessage: Something is still hidden.
 --- !u!65 &828290928
@@ -42397,6 +42405,96 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1326273121476642551, guid: 7368e4fa69e8177469cb660b5beeb49e, type: 3}
   m_PrefabInstance: {fileID: 1248512205}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1249302304
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1249302305}
+  - component: {fileID: 1249302307}
+  - component: {fileID: 1249302306}
+  m_Layer: 0
+  m_Name: Key
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1249302305
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1249302304}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7162369, y: -0.69762266, z: 0.013278574, w: 0.01229614}
+  m_LocalPosition: {x: -0.179, y: 0.527, z: 0.893}
+  m_LocalScale: {x: 14, y: 14, z: 14}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 390707658}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1249302306
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1249302304}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 73c176f402d2c2f4d929aa5da7585d17, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1249302307
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1249302304}
+  m_Mesh: {fileID: 5461320835613783329, guid: 8399fe55998ea45fbbfe44ba6f704755, type: 3}
 --- !u!1 &1249937986
 GameObject:
   m_ObjectHideFlags: 0
@@ -49480,6 +49578,8 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  stillPlayerAttackDelay: 5
+  stillPlayerMovementTolerance: 0.15
   walkSpeed: 2
   levelOneChaseSpeed: 2.5
   levelTwoPlusChaseSpeed: 3
