@@ -202,6 +202,9 @@ public class GameFlow : MonoBehaviour
 
     void ConfigureLevelClueFrames()
     {
+        HintManager hintManager = FindFirstObjectByType<HintManager>();
+        if (hintManager != null) hintManager.totalHints = 2;
+
         // Frame order follows the four clue locations shown in the MainScene Hierarchy.
         int[][] visibleFramesByLevel =
         {
