@@ -3,7 +3,13 @@ using UnityEngine;
 [RequireComponent(typeof(SphereCollider))]
 public class ClueFrameTrigger : MonoBehaviour
 {
-    string message;
+    static int sequenceLevel = -1;
+    static int firstFoundFrame = -1;
+
+    int level;
+    int frameIndex;
+    string firstClueMessage;
+    string keyMessage;
     HintManager hints;
     bool used;
 
@@ -16,9 +22,19 @@ public class ClueFrameTrigger : MonoBehaviour
         trigger.radius = 1.25f;
     }
 
-    public void SetMessage(string clueMessage)
+    public static void BeginLevel(int newLevel)
     {
-        message = clueMessage;
+        sequenceLevel = newLevel;
+        firstFoundFrame = -1;
+    }
+
+    public void SetSequence(int clueLevel, int index, string firstMessage, string secondMessage)
+    {
+        level = clueLevel;
+        frameIndex = index;
+        firstClueMessage = firstMessage;
+        keyMessage = secondMessage;
+        used = false;
     }
 
     void OnTriggerEnter(Collider other)
@@ -31,7 +47,18 @@ public class ClueFrameTrigger : MonoBehaviour
             return;
         }
 
+        if (sequenceLevel != level)
+            BeginLevel(level);
+
         used = true;
-        hints.ShowZoneHint(message);
+        if (firstFoundFrame < 0)
+        {
+            firstFoundFrame = frameIndex;
+            hints.ShowZoneHint(firstClueMessage);
+        }
+        else if (firstFoundFrame != frameIndex)
+        {
+            hints.ShowZoneHint(keyMessage);
+        }
     }
 }

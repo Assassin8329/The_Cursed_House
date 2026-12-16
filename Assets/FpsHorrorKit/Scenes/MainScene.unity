@@ -4943,6 +4943,8 @@ MonoBehaviour:
   predictTime: 0.6
   sampleRadius: 5
   patrolRadius: 10
+  patrolPoints: []
+  loopPatrol: 1
   teleportDistance: 100
   teleportLandDistance: 15
   catchDistance: 1.2
@@ -5858,6 +5860,8 @@ MonoBehaviour:
   predictTime: 0.6
   sampleRadius: 5
   patrolRadius: 10
+  patrolPoints: []
+  loopPatrol: 1
   teleportDistance: 100
   teleportLandDistance: 15
   catchDistance: 1.2
@@ -13088,7 +13092,7 @@ GameObject:
   m_Component:
   - component: {fileID: 355052642}
   m_Layer: 0
-  m_Name: photoframe_2
+  m_Name: near first flooler starisrightside
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13103,7 +13107,7 @@ Transform:
   m_GameObject: {fileID: 355052641}
   serializedVersion: 2
   m_LocalRotation: {x: 0.49035925, y: -0.50945836, z: 0.50945836, w: 0.49035925}
-  m_LocalPosition: {x: -18.488, y: 1.621, z: -10.148}
+  m_LocalPosition: {x: -18.57, y: 4.64, z: -8.05}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -29449,7 +29453,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aef47ca0981da44068b1186c538d5d79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeyZone
-  keyVisual: {fileID: 0}
   requireHints: 1
   gateMessage: Something is still hidden.
 --- !u!65 &828290928
@@ -49484,6 +49487,8 @@ MonoBehaviour:
   predictTime: 0.6
   sampleRadius: 5
   patrolRadius: 10
+  patrolPoints: []
+  loopPatrol: 1
   teleportDistance: 100
   teleportLandDistance: 15
   catchDistance: 1.2
@@ -56971,7 +56976,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1681909855}
   m_Layer: 0
-  m_Name: photoframe_3
+  m_Name: living room near ground floor stares
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -84851,7 +84856,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5250641293799565268}
   m_Layer: 0
-  m_Name: photoframe_1
+  m_Name: in firstfloob bedroom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -88156,7 +88161,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7000844589524801371}
   m_Layer: 0
-  m_Name: photoframe
+  m_Name: near cupborad in main bedroom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

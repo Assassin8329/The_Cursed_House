@@ -162,8 +162,7 @@ public class GameFlow : MonoBehaviour
 
     void ConfigureLevelClueFrames()
     {
-        // Frame order follows the MainScene Hierarchy order:
-        // photoframe, photoframe_3, photoframe_2, photoframe_1.
+        // Frame order follows the four clue locations shown in the MainScene Hierarchy.
         int[][] visibleFramesByLevel =
         {
             new[] { 0, 2 },
@@ -171,38 +170,21 @@ public class GameFlow : MonoBehaviour
             new[] { 0, 3 },
             new[] { 1, 3 }
         };
-        string[] frameNames = { "photoframe", "photoframe_3", "photoframe_2", "photoframe_1" };
-        string[][] clueTextsByLevel =
+        string[] frameNames =
         {
-            new[]
-            {
-                "Your next clue is on Frame 3, in the kitchen/dining area to the right of the main hall.",
-                "",
-                "The key is in the last bedroom upstairs. Look up; then return to the basement entrance to escape.",
-                ""
-            },
-            new[]
-            {
-                "",
-                "Your next clue is on Frame 3, in the kitchen/dining area to the right of the main hall.",
-                "The key is in the last bedroom upstairs. Look up; then return to the basement entrance to escape.",
-                ""
-            },
-            new[]
-            {
-                "Your next clue is on Frame 4. Find it to learn where the key is hidden.",
-                "",
-                "",
-                "The key is in the last bedroom upstairs. Look up; then return to the basement entrance to escape."
-            },
-            new[]
-            {
-                "",
-                "Your next clue is on Frame 4. Find it to learn where the key is hidden.",
-                "",
-                "The key is in the last bedroom upstairs. Look up; then return to the basement entrance to escape."
-            }
+            "near cupborad in main bedroom",
+            "living room near ground floor stares",
+            "near first flooler starisrightside",
+            "in firstfloob bedroom"
         };
+        string[] frameLocations =
+        {
+            "the main bedroom near the cupboard",
+            "the living room beside the ground-floor stairs",
+            "beside the stairs to the first floor",
+            "the first-floor bedroom"
+        };
+        const string keyMessage = "You found both clues. The key is in the dining area near the cabinet. Take it, then return to the basement entrance in the starting hallway.";
 
         // The old HintZones contained fixed-location messages. The photo frames
         // now provide the level-specific clues instead; the key stays where it is.
@@ -218,6 +200,8 @@ public class GameFlow : MonoBehaviour
 
         int levelIndex = Mathf.Clamp(CurrentLevel, 1, TotalLevels) - 1;
         var visible = new HashSet<int>(visibleFramesByLevel[levelIndex]);
+        int[] cluePair = visibleFramesByLevel[levelIndex];
+        ClueFrameTrigger.BeginLevel(CurrentLevel);
 
         for (int i = 0; i < frameNames.Length; i++)
         {
@@ -235,7 +219,13 @@ public class GameFlow : MonoBehaviour
             clue.enabled = showFrame;
             SphereCollider trigger = frame.GetComponent<SphereCollider>();
             if (trigger != null) trigger.enabled = showFrame;
-            clue.SetMessage(clueTextsByLevel[levelIndex][i]);
+
+            if (showFrame)
+            {
+                int otherFrame = cluePair[0] == i ? cluePair[1] : cluePair[0];
+                string firstMessage = $"Your other clue is {frameLocations[otherFrame]}. Look there next.";
+                clue.SetSequence(CurrentLevel, i, firstMessage, keyMessage);
+            }
         }
     }
 
@@ -306,14 +296,39 @@ public class GameFlow : MonoBehaviour
             ghostObjects.Add(ghost.gameObject);
 
         var ghosts = new List<GameObject>(ghostObjects);
-        ghosts.Sort((a, b) => a.GetInstanceID().CompareTo(b.GetInstanceID()));
+        var spawnPositions = new List<Vector3>(ghosts.Count);
+        foreach (GameObject ghost in ghosts)
+        {
+            spawnPositions.Add(ghost.transform.position);
+            ghost.SetActive(false);
+        }
+
+        // Randomize both which ghosts are used and which existing ghost start
+        // positions they use. This gives each level different spawn locations
+        // without requiring changes to the scene or the key/clue positions.
+        Shuffle(ghosts);
+        Shuffle(spawnPositions);
         int ghostsToEnable = Mathf.Clamp(currentLevel, 1, TotalLevels);
 
         for (int i = 0; i < ghosts.Count; i++)
+        {
+            ghosts[i].transform.position = spawnPositions[i];
             ghosts[i].SetActive(i < ghostsToEnable);
+        }
 
         if (ghosts.Count < ghostsToEnable)
             Debug.LogWarning($"Level {currentLevel} needs {ghostsToEnable} ghosts, but only {ghosts.Count} were found in the scene.", this);
+    }
+
+    static void Shuffle<T>(List<T> items)
+    {
+        for (int i = items.Count - 1; i > 0; i--)
+        {
+            int randomIndex = Random.Range(0, i + 1);
+            T temporary = items[i];
+            items[i] = items[randomIndex];
+            items[randomIndex] = temporary;
+        }
     }
 
     public static void SilenceAll()
