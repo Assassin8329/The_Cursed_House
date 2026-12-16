@@ -18,6 +18,9 @@ public class GameFlow : MonoBehaviour
     [Header("Level Intro Videos")]
     [SerializeField] VideoClip[] levelVideos = new VideoClip[TotalLevels];
 
+    [Header("Level 4 Basement Trigger")]
+    [SerializeField] Vector3 basementTriggerSize = new Vector3(24f, 4f, 24f);
+
     public static int CurrentLevel => currentLevel;
 
     AudioSource bgm;
@@ -296,28 +299,75 @@ public class GameFlow : MonoBehaviour
             ghostObjects.Add(ghost.gameObject);
 
         var ghosts = new List<GameObject>(ghostObjects);
-        var spawnPositions = new List<Vector3>(ghosts.Count);
         foreach (GameObject ghost in ghosts)
         {
-            spawnPositions.Add(ghost.transform.position);
             ghost.SetActive(false);
         }
 
-        // Randomize both which ghosts are used and which existing ghost start
-        // positions they use. This gives each level different spawn locations
-        // without requiring changes to the scene or the key/clue positions.
-        Shuffle(ghosts);
-        Shuffle(spawnPositions);
-        int ghostsToEnable = Mathf.Clamp(currentLevel, 1, TotalLevels);
+        // Level 4 uses four house ghosts and both basement ghosts. Earlier
+        // levels keep their existing progression of one ghost per level.
+        int ghostsToEnable = currentLevel == TotalLevels ? 6 : Mathf.Clamp(currentLevel, 1, TotalLevels);
+        var requiredGhosts = new HashSet<GameObject>();
+        if (currentLevel == TotalLevels)
+        {
+            foreach (GameObject ghost in ghosts)
+            {
+                if (ghost.name == "ground ghost" || ghost.name == "ground ghost2")
+                    requiredGhosts.Add(ghost);
+            }
+
+            if (requiredGhosts.Count < 2)
+                Debug.LogWarning("Level 4 expects both 'ground ghost' and 'ground ghost2' in the scene.", this);
+        }
+
+        var optionalGhosts = new List<GameObject>();
+        foreach (GameObject ghost in ghosts)
+            if (!requiredGhosts.Contains(ghost)) optionalGhosts.Add(ghost);
+        Shuffle(optionalGhosts);
+
+        var enabledGhosts = new HashSet<GameObject>(requiredGhosts);
+        for (int i = 0; enabledGhosts.Count < ghostsToEnable && i < optionalGhosts.Count; i++)
+            enabledGhosts.Add(optionalGhosts[i]);
+
+        var basementChasers = new List<GrannyChaser>();
+        foreach (GameObject ghost in requiredGhosts)
+        {
+            GrannyChaser chaser = ghost.GetComponent<GrannyChaser>();
+            if (chaser != null)
+            {
+                chaser.SetDormant(true);
+                basementChasers.Add(chaser);
+            }
+        }
 
         for (int i = 0; i < ghosts.Count; i++)
         {
-            ghosts[i].transform.position = spawnPositions[i];
-            ghosts[i].SetActive(i < ghostsToEnable);
+            ghosts[i].SetActive(enabledGhosts.Contains(ghosts[i]));
         }
+
+        if (currentLevel == TotalLevels && basementChasers.Count > 0)
+            CreateBasementGhostWakeTrigger(basementChasers);
 
         if (ghosts.Count < ghostsToEnable)
             Debug.LogWarning($"Level {currentLevel} needs {ghostsToEnable} ghosts, but only {ghosts.Count} were found in the scene.", this);
+    }
+
+    void CreateBasementGhostWakeTrigger(List<GrannyChaser> basementChasers)
+    {
+        Vector3 center = Vector3.zero;
+        foreach (GrannyChaser ghost in basementChasers)
+            center += ghost.transform.position;
+        center /= basementChasers.Count;
+        center.y -= 0.25f;
+
+        GameObject triggerObject = new GameObject("Level 4 Basement Ghost Trigger");
+        triggerObject.transform.position = center;
+        BoxCollider triggerCollider = triggerObject.AddComponent<BoxCollider>();
+        triggerCollider.isTrigger = true;
+        triggerCollider.size = basementTriggerSize;
+
+        BasementGhostWakeTrigger wakeTrigger = triggerObject.AddComponent<BasementGhostWakeTrigger>();
+        wakeTrigger.Initialize(basementChasers.ToArray());
     }
 
     static void Shuffle<T>(List<T> items)

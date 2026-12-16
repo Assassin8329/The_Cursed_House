@@ -19,6 +19,12 @@ public class GrannyChaser : MonoBehaviour
     [SerializeField] float loseSightTime = 4f;
     [SerializeField] LayerMask obstacleMask = ~0;
 
+    [Header("Still Player Detection")]
+    [Tooltip("How long the player must stay in roughly the same spot before the ghost hunts them.")]
+    [SerializeField, Min(0f)] float stillPlayerAttackDelay = 5f;
+    [Tooltip("Movement smaller than this distance does not reset the stillness timer.")]
+    [SerializeField, Min(0f)] float stillPlayerMovementTolerance = 0.15f;
+
     [Header("Speed")]
     [SerializeField] float walkSpeed = 2f;
     [Tooltip("Chase speed when only one ghost is active (level 1).")]
@@ -60,7 +66,11 @@ public class GrannyChaser : MonoBehaviour
     float repathTimer;
     float nextForcedRepath;
     float nextDebugTime;
+    float stillPlayerTimer;
+    Vector3 stillPlayerAnchor;
     bool caught;
+    bool dormant;
+    bool provokedByStillness;
     float chaseSpeed;
 
     /// <summary>Current horizontal movement speed, exposed for animation drivers.</summary>
@@ -96,11 +106,22 @@ public class GrannyChaser : MonoBehaviour
         agent.angularSpeed = 1000f;
         agent.acceleration = 40f;
 
-        if (player) lastPlayerPos = player.position;
+        if (player)
+        {
+            lastPlayerPos = player.position;
+            stillPlayerAnchor = player.position;
+        }
 
         // GameFlow enables the ghosts for the current level in Start. Wait one
         // frame so the active ghost count reflects that level before choosing speed.
         StartCoroutine(SetLevelChaseSpeed());
+
+        if (dormant)
+        {
+            agent.isStopped = true;
+            agent.ResetPath();
+            return;
+        }
 
         if (alwaysAware) SetChase();
         else PickPatrolPoint();
@@ -120,6 +141,16 @@ public class GrannyChaser : MonoBehaviour
     void Update()
     {
         if (caught || player == null) return;
+
+        if (dormant)
+        {
+            if (agent != null && agent.isOnNavMesh && !agent.isStopped)
+            {
+                agent.isStopped = true;
+                agent.ResetPath();
+            }
+            return;
+        }
 
         float dist = Vector3.Distance(transform.position, player.position);
 
@@ -141,6 +172,7 @@ public class GrannyChaser : MonoBehaviour
         }
 
         UpdatePlayerVelocity();
+        UpdateStillPlayerTimer();
         bool canSee = CanSeePlayer();
 
         if (canSee)
@@ -149,7 +181,7 @@ public class GrannyChaser : MonoBehaviour
             lostTimer = loseSightTime;
         }
 
-        if (alwaysAware && state != State.Chase) SetChase();
+        if ((alwaysAware || provokedByStillness) && state != State.Chase) SetChase();
 
         switch (state)
         {
@@ -164,7 +196,7 @@ public class GrannyChaser : MonoBehaviour
                 agent.isStopped = false;
                 agent.speed = chaseSpeed;
 
-                if (alwaysAware || canSee)
+                if (alwaysAware || provokedByStillness || canSee)
                 {
                     repathTimer -= Time.deltaTime;
                     bool arrivedFar = ArrivedButNotCaught(dist);
@@ -190,7 +222,7 @@ public class GrannyChaser : MonoBehaviour
             case State.Search:
                 agent.isStopped = false;
                 agent.speed = walkSpeed;
-                if (canSee) SetChase();
+                if (canSee || provokedByStillness) SetChase();
                 else if (!agent.pathPending && agent.remainingDistance < 0.5f)
                 {
                     state = State.Patrol;
@@ -207,6 +239,45 @@ public class GrannyChaser : MonoBehaviour
         state = State.Chase;
         lostTimer = loseSightTime;
         repathTimer = 0f;
+    }
+
+    public void SetDormant(bool value)
+    {
+        dormant = value;
+        if (!value)
+        {
+            provokedByStillness = true;
+            if (player != null) lastKnownPos = player.position;
+            if (agent != null && agent.isOnNavMesh) agent.isStopped = false;
+            SetChase();
+        }
+        else if (agent != null && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.ResetPath();
+        }
+    }
+
+    void UpdateStillPlayerTimer()
+    {
+        Vector3 playerPosition = player.position;
+        Vector3 offset = playerPosition - stillPlayerAnchor;
+        offset.y = 0f;
+
+        if (offset.magnitude > stillPlayerMovementTolerance)
+        {
+            stillPlayerAnchor = playerPosition;
+            stillPlayerTimer = 0f;
+            return;
+        }
+
+        stillPlayerTimer += Time.deltaTime;
+        if (!provokedByStillness && stillPlayerTimer >= stillPlayerAttackDelay)
+        {
+            provokedByStillness = true;
+            lastKnownPos = playerPosition;
+            SetChase();
+        }
     }
 
     bool CanSeePlayer()
