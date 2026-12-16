@@ -14,7 +14,6 @@ public class GameFlow : MonoBehaviour
 
     public const int TotalLevels = 4;
     static int currentLevel = 1;
-    static bool torchWeaponUnlocked;
 
     [Header("Level Intro Videos")]
     [SerializeField] VideoClip[] levelVideos = new VideoClip[TotalLevels];
@@ -23,7 +22,6 @@ public class GameFlow : MonoBehaviour
     [SerializeField] Vector3 basementTriggerSize = new Vector3(24f, 4f, 24f);
 
     public static int CurrentLevel => currentLevel;
-    public static bool TorchWeaponUnlocked => torchWeaponUnlocked;
     public static bool IsLevelIntroPlaying { get; private set; }
     public static bool IsAnyVideoPlaying
     {
@@ -57,13 +55,6 @@ public class GameFlow : MonoBehaviour
 
     void Update()
     {
-        if (currentLevel == 3 && !torchWeaponUnlocked)
-        {
-            HintManager hints = FindFirstObjectByType<HintManager>();
-            if (hints != null && hints.FoundCount >= 2)
-                torchWeaponUnlocked = true;
-        }
-
         if (Input.GetKeyDown(KeyCode.Z))
         {
             bool open = !levelMenu.activeSelf;
@@ -299,7 +290,6 @@ public class GameFlow : MonoBehaviour
     public static void StartNewGame()
     {
         currentLevel = 1;
-        torchWeaponUnlocked = false;
         IsLevelIntroPlaying = false;
         Time.timeScale = 1f;
         OpeningCutscene.ResetForNewRun();
