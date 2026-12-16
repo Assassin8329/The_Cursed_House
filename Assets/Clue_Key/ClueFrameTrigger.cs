@@ -10,6 +10,7 @@ public class ClueFrameTrigger : MonoBehaviour
     int frameIndex;
     string firstClueMessage;
     string keyMessage;
+    string riddleMessage;
     HintManager hints;
     bool used;
 
@@ -37,6 +38,14 @@ public class ClueFrameTrigger : MonoBehaviour
         used = false;
     }
 
+    public void SetRiddle(int clueLevel, int index, string message)
+    {
+        level = clueLevel;
+        frameIndex = index;
+        riddleMessage = message;
+        used = false;
+    }
+
     void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
@@ -49,6 +58,17 @@ public class ClueFrameTrigger : MonoBehaviour
 
         if (sequenceLevel != level)
             BeginLevel(level);
+
+        if (!string.IsNullOrEmpty(riddleMessage))
+        {
+            if (used) hints.Show(riddleMessage);
+            else
+            {
+                used = true;
+                hints.ShowZoneHint(riddleMessage);
+            }
+            return;
+        }
 
         if (used)
         {

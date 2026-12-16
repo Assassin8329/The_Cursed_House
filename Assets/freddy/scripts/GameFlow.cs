@@ -14,6 +14,7 @@ public class GameFlow : MonoBehaviour
 
     public const int TotalLevels = 4;
     static int currentLevel = 1;
+    static bool torchWeaponUnlocked;
 
     [Header("Level Intro Videos")]
     [SerializeField] VideoClip[] levelVideos = new VideoClip[TotalLevels];
@@ -22,6 +23,7 @@ public class GameFlow : MonoBehaviour
     [SerializeField] Vector3 basementTriggerSize = new Vector3(24f, 4f, 24f);
 
     public static int CurrentLevel => currentLevel;
+    public static bool TorchWeaponUnlocked => torchWeaponUnlocked;
     public static bool IsLevelIntroPlaying { get; private set; }
     public static bool IsAnyVideoPlaying
     {
@@ -55,6 +57,13 @@ public class GameFlow : MonoBehaviour
 
     void Update()
     {
+        if (currentLevel == 3 && !torchWeaponUnlocked)
+        {
+            HintManager hints = FindFirstObjectByType<HintManager>();
+            if (hints != null && hints.FoundCount >= 2)
+                torchWeaponUnlocked = true;
+        }
+
         if (Input.GetKeyDown(KeyCode.Z))
         {
             bool open = !levelMenu.activeSelf;
@@ -203,7 +212,7 @@ public class GameFlow : MonoBehaviour
     void ConfigureLevelClueFrames()
     {
         HintManager hintManager = FindFirstObjectByType<HintManager>();
-        if (hintManager != null) hintManager.totalHints = 2;
+        if (hintManager != null) hintManager.totalHints = CurrentLevel == 4 ? 4 : 2;
 
         // Frame order follows the four clue locations shown in the MainScene Hierarchy.
         int[][] visibleFramesByLevel =
@@ -211,7 +220,7 @@ public class GameFlow : MonoBehaviour
             new[] { 0, 2 },
             new[] { 1, 2 },
             new[] { 0, 3 },
-            new[] { 1, 3 }
+            new[] { 0, 1, 2, 3 }
         };
         string[] frameNames =
         {
@@ -228,6 +237,13 @@ public class GameFlow : MonoBehaviour
             "the first-floor bedroom"
         };
         const string keyMessage = "You found both clues. The key is in the dining area near the cabinet. Take it, then return to the basement entrance in the starting hallway.";
+        string[] levelFourRiddles =
+        {
+            "Four secrets hide in frames. Find the next where the living room meets the stairs.",
+            "I climb without feet. Seek the frame beside the stairs that lead up.",
+            "Your next secret waits where dreams are kept, in the first-floor bedroom.",
+            "All four clues are found. The key waits by the dining-room cabinet; then return to the basement entrance."
+        };
 
         // The old HintZones contained fixed-location messages. Photo frames now
         // provide the level-specific clues, including the key's current location.
@@ -265,9 +281,16 @@ public class GameFlow : MonoBehaviour
 
             if (showFrame)
             {
-                int otherFrame = cluePair[0] == i ? cluePair[1] : cluePair[0];
-                string firstMessage = $"Your other clue is {frameLocations[otherFrame]}. Look there next.";
-                clue.SetSequence(CurrentLevel, i, firstMessage, keyMessage);
+                if (CurrentLevel == 4)
+                {
+                    clue.SetRiddle(CurrentLevel, i, levelFourRiddles[i]);
+                }
+                else
+                {
+                    int otherFrame = cluePair[0] == i ? cluePair[1] : cluePair[0];
+                    string firstMessage = $"Your other clue is {frameLocations[otherFrame]}. Look there next.";
+                    clue.SetSequence(CurrentLevel, i, firstMessage, keyMessage);
+                }
             }
         }
     }
@@ -276,6 +299,7 @@ public class GameFlow : MonoBehaviour
     public static void StartNewGame()
     {
         currentLevel = 1;
+        torchWeaponUnlocked = false;
         IsLevelIntroPlaying = false;
         Time.timeScale = 1f;
         OpeningCutscene.ResetForNewRun();

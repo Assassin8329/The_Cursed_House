@@ -19,7 +19,6 @@ public class TorchAttack : MonoBehaviour
     TMP_Text prompt;
     TMP_Text stunnedMessage;
     UnityEngine.UI.Image cooldownFill;
-    HintManager hints;
     float nextAttackTime = float.NegativeInfinity;
     Coroutine flashRoutine;
     Coroutine stunnedMessageRoutine;
@@ -28,7 +27,6 @@ public class TorchAttack : MonoBehaviour
 
     void Awake()
     {
-        hints = FindFirstObjectByType<HintManager>();
         if (attackCamera == null) attackCamera = GetComponentInParent<Camera>();
         if (attackCamera == null) attackCamera = Camera.main;
         if (torchLight == null) torchLight = GetComponentInChildren<Light>(true);
@@ -40,7 +38,7 @@ public class TorchAttack : MonoBehaviour
     void Update()
     {
         bool videoPlaying = GameFlow.IsAnyVideoPlaying;
-        bool available = !videoPlaying && GameFlow.CurrentLevel == 4 && hints != null && hints.FirstHintFound;
+        bool available = !videoPlaying && GameFlow.TorchWeaponUnlocked;
         if (prompt != null && promptShown != available)
         {
             prompt.gameObject.SetActive(available);
