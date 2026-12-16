@@ -4927,7 +4927,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GrannyMonsterAI
   player: {fileID: 658617851}
   eyes: {fileID: 199508925}
-  alwaysAware: 1
+  alwaysAware: 0
   sightRange: 15
   hearRange: 6
   fieldOfView: 120
@@ -5844,7 +5844,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GrannyMonsterAI
   player: {fileID: 658617851}
   eyes: {fileID: 595650209}
-  alwaysAware: 1
+  alwaysAware: 0
   sightRange: 15
   hearRange: 6
   fieldOfView: 120
@@ -6992,7 +6992,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.4
+  m_Volume: 0
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -49471,7 +49471,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GrannyMonsterAI
   player: {fileID: 658617851}
   eyes: {fileID: 547271100}
-  alwaysAware: 1
+  alwaysAware: 0
   sightRange: 15
   hearRange: 6
   fieldOfView: 120

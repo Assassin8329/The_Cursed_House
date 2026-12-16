@@ -174,11 +174,23 @@ public class GrannyChaser : MonoBehaviour
         UpdatePlayerVelocity();
         UpdateStillPlayerTimer();
         bool canSee = CanSeePlayer();
+        var playerController = player.GetComponent<FpsHorrorKit.FpsController>();
+        bool playerIsCrouching = playerController != null && playerController.IsCrouching;
 
         if (canSee)
         {
             lastKnownPos = player.position;
             lostTimer = loseSightTime;
+        }
+
+        // Crouching silences the player. If the ghost cannot currently see them,
+        // resume the patrol route instead of searching the last heard location.
+        if (playerIsCrouching && !canSee && state != State.Patrol)
+        {
+            state = State.Patrol;
+            lostTimer = 0f;
+            agent.isStopped = false;
+            PickPatrolPoint();
         }
 
         if ((alwaysAware || provokedByStillness) && state != State.Chase) SetChase();

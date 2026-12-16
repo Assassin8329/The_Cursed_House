@@ -34,7 +34,11 @@ public class GameFlow : MonoBehaviour
         bgm.loop = true;
         bgm.spatialBlend = 0f;
         bgm.volume = 0.4f;
-        bgm.Play();
+        if (bgmClip != null)
+        {
+            bgm.enabled = true;
+            bgm.Play();
+        }
         CreateLevelMenu();
     }
 
@@ -149,8 +153,29 @@ public class GameFlow : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         SetGhostsForCurrentLevel();
+        ConfigureKeyLocation();
         ConfigureLevelClueFrames();
         StartCoroutine(PlayLevelVideoAfterOpeningCutscene());
+    }
+
+    void ConfigureKeyLocation()
+    {
+        GameObject key = GameObject.Find("Key");
+        if (key == null)
+        {
+            Debug.LogWarning("GameFlow: Key object was not found; keeping its scene position.", this);
+            return;
+        }
+
+        Vector3[] positions =
+        {
+            new Vector3(-9.444f, 1.393f, -21.354f), // upstairs bedroom
+            new Vector3(-18.488f, 1.621f, -10.148f), // far upstairs picture room
+            new Vector3(6.936f, 1.56f, -24.989f), // kitchen/dining picture room
+            new Vector3(-16.519f, 1.4f, -7.632f) // Room 4
+        };
+
+        key.transform.position = positions[Mathf.Clamp(currentLevel, 1, TotalLevels) - 1];
     }
 
     System.Collections.IEnumerator PlayLevelVideoAfterOpeningCutscene()
@@ -189,8 +214,8 @@ public class GameFlow : MonoBehaviour
         };
         const string keyMessage = "You found both clues. The key is in the dining area near the cabinet. Take it, then return to the basement entrance in the starting hallway.";
 
-        // The old HintZones contained fixed-location messages. The photo frames
-        // now provide the level-specific clues instead; the key stays where it is.
+        // The old HintZones contained fixed-location messages. Photo frames now
+        // provide the level-specific clues, including the key's current location.
         foreach (HintZone oldHint in FindObjectsByType<HintZone>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             oldHint.gameObject.SetActive(false);
 
