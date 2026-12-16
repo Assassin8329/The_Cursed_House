@@ -29453,6 +29453,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aef47ca0981da44068b1186c538d5d79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeyZone
+  keyVisual: {fileID: 0}
   requireHints: 1
   gateMessage: Something is still hidden.
 --- !u!65 &828290928
