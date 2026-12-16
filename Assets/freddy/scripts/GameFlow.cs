@@ -212,10 +212,10 @@ public class GameFlow : MonoBehaviour
         };
         string[] frameNames =
         {
-            "near cupborad in main bedroom",
-            "living room near ground floor stares",
-            "near first flooler starisrightside",
-            "in firstfloob bedroom"
+            "photoframe",
+            "photoframe_3",
+            "photoframe_2",
+            "photoframe_1"
         };
         string[] frameLocations =
         {
