@@ -9,6 +9,7 @@ public class ChaseAndKill : MonoBehaviour
     NavMeshAgent agent;
     MonsterAnimator monsterAnimator;
     bool dead;
+    float stunnedUntil;
 
     void Start()
     {
@@ -18,6 +19,23 @@ public class ChaseAndKill : MonoBehaviour
 
         if (deathVideo == null)
             deathVideo = FindFirstObjectByType<DeathVideo>();
+    }
+
+    public void Stun(float duration)
+    {
+        if (dead || duration <= 0f) return;
+        stunnedUntil = Mathf.Max(stunnedUntil, Time.time + duration);
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
+    }
+
+    void Update()
+    {
+        if (!dead && Time.time >= stunnedUntil && agent != null && agent.isOnNavMesh && agent.isStopped)
+            agent.isStopped = false;
     }
 
     // Called by MonsterChase on catch. Does not move the ghost.

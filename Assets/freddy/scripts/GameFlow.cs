@@ -22,6 +22,17 @@ public class GameFlow : MonoBehaviour
     [SerializeField] Vector3 basementTriggerSize = new Vector3(24f, 4f, 24f);
 
     public static int CurrentLevel => currentLevel;
+    public static bool IsLevelIntroPlaying { get; private set; }
+    public static bool IsAnyVideoPlaying
+    {
+        get
+        {
+            if (IsLevelIntroPlaying || OpeningCutscene.IsPlayingCutscene) return true;
+            foreach (VideoPlayer video in FindObjectsByType<VideoPlayer>(FindObjectsSortMode.None))
+                if (video != null && video.isPlaying) return true;
+            return false;
+        }
+    }
 
     AudioSource bgm;
     GameObject levelMenu;
@@ -134,6 +145,7 @@ public class GameFlow : MonoBehaviour
     void StartLevel(int level)
     {
         currentLevel = Mathf.Clamp(level, 1, TotalLevels);
+        IsLevelIntroPlaying = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -261,6 +273,7 @@ public class GameFlow : MonoBehaviour
     public static void StartNewGame()
     {
         currentLevel = 1;
+        IsLevelIntroPlaying = false;
         Time.timeScale = 1f;
         OpeningCutscene.ResetForNewRun();
     }
@@ -303,6 +316,7 @@ public class GameFlow : MonoBehaviour
         player.loopPointReached += OnLevelVideoFinished;
 
         Time.timeScale = 0f;
+        IsLevelIntroPlaying = true;
         player.Play();
     }
 
@@ -311,6 +325,7 @@ public class GameFlow : MonoBehaviour
         player.loopPointReached -= OnLevelVideoFinished;
         player.Stop();
         player.enabled = false;
+        IsLevelIntroPlaying = false;
         Time.timeScale = 1f;
     }
 

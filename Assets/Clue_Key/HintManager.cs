@@ -14,6 +14,7 @@ public class HintManager : MonoBehaviour
 
     public bool AllHintsFound => found >= totalHints;
     public int FoundCount => found;
+    public bool FirstHintFound => found > 0;
     void Awake()
     {
         BuildUI();
@@ -45,8 +46,18 @@ public class HintManager : MonoBehaviour
 
     void Start()
     {
-        found = 1;
+        found = 0;
         Show("Find the key. You have two minutes.");
+    }
+
+    void Update()
+    {
+        if (GameFlow.IsAnyVideoPlaying && text != null && text.gameObject.activeSelf)
+        {
+            if (current != null) StopCoroutine(current);
+            current = null;
+            text.gameObject.SetActive(false);
+        }
     }
 
     public void ShowZoneHint(string message)
@@ -57,6 +68,13 @@ public class HintManager : MonoBehaviour
 
     public void Show(string message)
     {
+        if (GameFlow.IsAnyVideoPlaying)
+        {
+            if (current != null) StopCoroutine(current);
+            current = null;
+            if (text != null) text.gameObject.SetActive(false);
+            return;
+        }
         if (current != null) StopCoroutine(current);
         current = StartCoroutine(ShowRoutine(message));
     }

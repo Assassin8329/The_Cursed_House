@@ -39,7 +39,7 @@ public class ClueFrameTrigger : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (used || !other.CompareTag("Player")) return;
+        if (!other.CompareTag("Player")) return;
 
         if (hints == null)
         {
@@ -49,6 +49,12 @@ public class ClueFrameTrigger : MonoBehaviour
 
         if (sequenceLevel != level)
             BeginLevel(level);
+
+        if (used)
+        {
+            hints.Show(firstFoundFrame == frameIndex ? firstClueMessage : keyMessage);
+            return;
+        }
 
         used = true;
         if (firstFoundFrame < 0)

@@ -10,21 +10,32 @@ public class TorchToggle : MonoBehaviour
     TMP_Text hint;
     float timer;
     bool torchOn;
+    bool tutorialShown;
 
     void Start()
     {
         torchLight.enabled = false;
         hint = CreateHint();
         timer = hintSeconds;
+        hint.gameObject.SetActive(false);
     }
 
     void Update()
     {
-        if (Keyboard.current.tKey.wasPressedThisFrame)
+        bool videoPlaying = GameFlow.IsAnyVideoPlaying;
+        if (hint != null && videoPlaying) HideHint();
+
+        if (!videoPlaying && Keyboard.current != null && Keyboard.current.tKey.wasPressedThisFrame)
         {
             torchOn = !torchOn;
             torchLight.enabled = torchOn;
             HideHint();
+        }
+
+        if (!videoPlaying && hint != null && !tutorialShown)
+        {
+            tutorialShown = true;
+            hint.gameObject.SetActive(true);
         }
 
         if (hint && hint.gameObject.activeSelf)

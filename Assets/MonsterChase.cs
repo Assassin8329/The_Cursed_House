@@ -71,7 +71,21 @@ public class GrannyChaser : MonoBehaviour
     bool caught;
     bool dormant;
     bool provokedByStillness;
+    float stunnedUntil;
     float chaseSpeed;
+
+    public bool IsStunned => Time.time < stunnedUntil;
+
+    public void Stun(float duration)
+    {
+        if (caught || duration <= 0f) return;
+        stunnedUntil = Mathf.Max(stunnedUntil, Time.time + duration);
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
+    }
 
     /// <summary>Current horizontal movement speed, exposed for animation drivers.</summary>
     public float MovementSpeed => agent != null && agent.isOnNavMesh
@@ -149,6 +163,12 @@ public class GrannyChaser : MonoBehaviour
                 agent.isStopped = true;
                 agent.ResetPath();
             }
+            return;
+        }
+
+        if (IsStunned)
+        {
+            if (agent != null && agent.isOnNavMesh) agent.isStopped = true;
             return;
         }
 

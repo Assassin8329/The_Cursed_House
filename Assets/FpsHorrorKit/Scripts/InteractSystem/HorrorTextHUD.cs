@@ -15,6 +15,17 @@ namespace FpsHorrorKit
         private CanvasGroup group;
         private Coroutine displayRoutine;
 
+        private void Update()
+        {
+            if (GameFlow.IsAnyVideoPlaying && label != null && label.gameObject.activeSelf)
+            {
+                if (displayRoutine != null) StopCoroutine(displayRoutine);
+                displayRoutine = null;
+                group.alpha = 0f;
+                label.gameObject.SetActive(false);
+            }
+        }
+
         private void Awake()
         {
             GameObject canvasObject = new GameObject("HorrorTextCanvas");
@@ -57,6 +68,7 @@ namespace FpsHorrorKit
 
         public void Show(string message, float visibleSeconds)
         {
+            if (GameFlow.IsAnyVideoPlaying) return;
             if (label == null || string.IsNullOrWhiteSpace(message)) return;
             if (displayRoutine != null) StopCoroutine(displayRoutine);
             displayRoutine = StartCoroutine(ShowRoutine(message, visibleSeconds));
